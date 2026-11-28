@@ -1012,3 +1012,63 @@ img, canvas {
 @media (max-width: 720px) {
   .ai-trans-grid { grid-template-columns: 1fr; }
 }
+@media (max-width: 768px) {
+  .hero,
+  section.hero {
+    height: auto !important;
+    min-height: auto !important;
+    padding: 36px 16px 32px !important;
+    overflow: visible !important;
+  }
+
+  .hero-content,
+  .hero-inner,
+  .hero-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 20px !important;
+  }
+
+  .hero h1 {
+    font-size: 32px !important;
+    line-height: 1.25 !important;
+  }
+
+  .hero p {
+    font-size: 14px !important;
+    max-width: 100% !important;
+  }
+
+  .hero-btn,
+  .hero .btn,
+  .hero .cta-btn {
+    position: relative !important;
+    z-index: 5 !important;
+    margin: 12px auto 0 !important;
+  }
+
+  .features,
+  .features-grid,
+  .feature-cards,
+  .hero-features {
+    position: static !important;
+    transform: none !important;
+    margin: 26px auto 0 !important;
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .feature,
+  .feature-card,
+  .features > div,
+  .features-grid > div,
+  .hero-features > div {
+    padding: 12px 10px !important;
+    height: auto !important;
+    min-height: auto !important;
+  }
+}
