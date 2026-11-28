@@ -304,6 +304,7 @@ footer p, .back-top { color: #91a6c1; font-size: 11px; }
 .reader-body {
   flex: 1; overflow: auto; -webkit-overflow-scrolling: touch;
   padding: 14px 10px 40px; text-align: center;
+  direction: ltr;
 }
 .reader-body canvas {
   display: block; margin: 0 auto 14px;
