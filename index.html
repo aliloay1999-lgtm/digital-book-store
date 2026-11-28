@@ -111,47 +111,19 @@
       <a class="button button-primary" href="#books">ابدأ الاستكشاف <span class="glow-icon">←</span></a>
     </section>
 
-    <section class="development-section" id="store-info" dir="rtl">
-      <div class="development-heading">
-        <p class="eyebrow">متجر الكتب الرقمية</p>
-        <h2>عن <span>المتجر</span></h2>
-        <p class="development-intro">
-          منصتك الرقمية لاكتشاف المعرفة والقراءة والتعلم.
-        </p>
+    <section class="news-section" id="book-news" dir="rtl">
+      <div class="news-header">
+        <div>
+          <p class="eyebrow">نشرة أخبار كوكل المباشرة</p>
+          <h2>أخبار <span>الكتب والمكتبات</span></h2>
+        </div>
+        <span class="news-live-badge" id="news-date">● تحديث يومي تلقائي</span>
       </div>
 
-      <div class="issue-list">
-        <article class="issue-card">
-          <h3><span class="glow-icon">📚</span> مكتبة رقمية متنوعة</h3>
-          <p>
-            يوفر المتجر مجموعة متنوعة من الكتب الرقمية
-            في مجالات مختلفة لتلبية اهتمامات القراء والطلاب.
-          </p>
-        </article>
-
-        <article class="issue-card">
-          <h3><span class="glow-icon">🔍</span> سهولة البحث والتصفح</h3>
-          <p>
-            واجهة منظمة تساعد المستخدم على استكشاف الكتب
-            والوصول إلى المحتوى المطلوب بسهولة.
-          </p>
-        </article>
-
-        <article class="issue-card">
-          <h3><span class="glow-icon">🎓</span> المعرفة والتعليم</h3>
-          <p>
-            يهدف المشروع إلى تشجيع القراءة وتسهيل الوصول
-            إلى المصادر التعليمية والمعرفية الرقمية.
-          </p>
-        </article>
-
-        <article class="issue-card">
-          <h3><span class="glow-icon">💻</span> تصميم سهل الاستخدام</h3>
-          <p>
-            تم تصميم واجهة المتجر باستخدام HTML وCSS
-            مع الاهتمام بالتنسيق والألوان وسهولة الاستخدام.
-          </p>
-        </article>
+      <div class="news-marquee" aria-label="شريط أخبار الكتب">
+        <div class="news-track" id="news-track">
+          <p class="news-loading">جاري جلب أحدث أخبار الكتب من أخبار كوكل...</p>
+        </div>
       </div>
     </section>
   </main>
@@ -329,6 +301,90 @@
           if (e.animationName === 'iconLight') icon.classList.remove('lit');
         });
       });
+      // جلب أخبار الكتب من Google News + حذف القديم تلقائياً كل يوم
+      (function initBookNews() {
+        var track = document.getElementById('news-track');
+        if (!track) return;
+
+        var CACHE_KEY = 'bookstore_google_news_v1';
+        var today = new Date().toISOString().slice(0, 10);
+        var RSS_URL = 'https://news.google.com/rss/search?q=' +
+          encodeURIComponent('كتب OR مكتبات OR "معرض الكتاب" OR القراءة when:7d') +
+          '&hl=ar&gl=IQ&ceid=IQ:ar';
+        var API_URL = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(RSS_URL);
+
+        function escapeHtml(str) {
+          return String(str || '').replace(/[&<>"']/g, function (m) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+          });
+        }
+
+        function formatRelativeTime(dateStr) {
+          var diffMs = Date.now() - new Date(dateStr).getTime();
+          if (isNaN(diffMs) || diffMs < 0) return 'حديثاً';
+          var hours = Math.floor(diffMs / 3600000);
+          if (hours < 1) return 'قبل قليل';
+          if (hours < 24) return 'قبل ' + hours + ' ساعة';
+          var days = Math.floor(hours / 24);
+          return days === 1 ? 'قبل يوم واحد' : 'قبل ' + days + ' أيام';
+        }
+
+        function renderNews(items) {
+          if (!items || !items.length) {
+            track.innerHTML = '<p class="news-loading">لا توجد أخبار جديدة حالياً.</p>';
+            return;
+          }
+
+          var cardsHtml = items.slice(0, 10).map(function (item) {
+            var fullTitle = item.title || '';
+            var parts = fullTitle.split(' - ');
+            var source = parts.length > 1 ? parts.pop() : 'أخبار كوكل';
+            var cleanTitle = parts.join(' - ') || fullTitle;
+
+            return (
+              '<a class="news-card" href="' + escapeHtml(item.link) + '" target="_blank" rel="noopener">' +
+                '<div class="news-card-top">' +
+                  '<span class="news-source">' + escapeHtml(source) + '</span>' +
+                  '<span class="news-time">' + formatRelativeTime(item.pubDate) + '</span>' +
+                '</div>' +
+                '<h3 class="news-title">' + escapeHtml(cleanTitle) + '</h3>' +
+                '<div class="news-ai-footer">✦ تم التعديل بواسطة الذكاء الاصطناعي الخاص بالفريق</div>' +
+              '</a>'
+            );
+          }).join('');
+
+          // نكرر البطاقات مرة ثانية حتى الحركة لليمين تكون مستمرة بدون فراغ
+          track.innerHTML = cardsHtml + cardsHtml;
+          track.classList.add('is-moving');
+        }
+
+        // فحص الكاش اليومي: إذا تغير اليوم ينحذف القديم تلقائياً
+        try {
+          var saved = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+          if (saved && saved.date === today && saved.items && saved.items.length) {
+            renderNews(saved.items);
+            return;
+          } else {
+            localStorage.removeItem(CACHE_KEY);
+          }
+        } catch (e) {}
+
+        fetch(API_URL)
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            if (data && data.status === 'ok' && data.items && data.items.length) {
+              try {
+                localStorage.setItem(CACHE_KEY, JSON.stringify({ date: today, items: data.items }));
+              } catch (e) {}
+              renderNews(data.items);
+            } else {
+              track.innerHTML = '<p class="news-loading">تعذّر تحميل أخبار كوكل حالياً، حاول تحديث الصفحة.</p>';
+            }
+          })
+          .catch(function () {
+            track.innerHTML = '<p class="news-loading">تأكد من اتصالك بالإنترنت لعرض أخبار كوكل المباشرة.</p>';
+          });
+      })();
     })();
   </script>
 </body>
