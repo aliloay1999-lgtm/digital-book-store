@@ -469,3 +469,11 @@ img, canvas {
   -webkit-user-drag: none;
   user-drag: none;
 }
+.reader-body {
+  touch-action: pan-x pan-y;
+  overscroll-behavior: contain;
+  cursor: grab;
+}
+.reader-body.dragging {
+  cursor: grabbing;
+}
