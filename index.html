@@ -384,6 +384,15 @@
           .catch(function () {
             track.innerHTML = '<p class="news-loading">تأكد من اتصالك بالإنترنت لعرض أخبار كوكل المباشرة.</p>';
           });
+          document.addEventListener('selectstart', function (e) { e.preventDefault(); });
+      document.addEventListener('copy', function (e) { e.preventDefault(); });
+      document.addEventListener('cut', function (e) { e.preventDefault(); });
+      document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && ['c', 'a', 'u', 's', 'p'].includes(e.key.toLowerCase())) {
+          e.preventDefault();
+        }
+      });
       })();
     })();
   </script>

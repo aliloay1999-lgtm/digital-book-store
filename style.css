@@ -456,3 +456,16 @@ body.reader-lock { overflow: hidden; }
   .news-card { flex: 0 0 275px; min-height: 180px; padding: 16px; }
   .news-title { font-size: 14px; }
 }
+html, body, body * {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+::selection { background: transparent; color: inherit; }
+::-moz-selection { background: transparent; color: inherit; }
+img, canvas {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
