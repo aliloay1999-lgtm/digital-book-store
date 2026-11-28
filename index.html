@@ -102,18 +102,43 @@
       </div>
     </section>
   </main>
-  <div class="team-popup" id="team" aria-label="فريق العمل">
-    <div class="team-card">
-      <a class="popup-close" href="#home" aria-label="إغلاق">×</a>
-      <p class="eyebrow">فريق المشروع</p>
-      <h2>فريق <span>متجر الكتب الرقمي</span></h2>
-      <p class="team-desc">مشروع هندسة البرمجيات لتطوير مكتبة إلكترونية سريعة ومنظمة للطلاب.</p>
-      <div class="team-list">
-        <div class="team-member"><strong>إدارة المشروع</strong><span>تخطيط وتنظيم مراحل التطوير</span></div>
-        <div class="team-member"><strong>تصميم الواجهات</strong><span>تنسيق الألوان وتجربة المستخدم</span></div>
-        <div class="team-member"><strong>تطوير الكود</strong><span>بناء الهيكلية وإدارة الإصدارات</span></div>
-      </div>
-    </div>
+  <div class="team-popup" id="team-popup" role="dialog" aria-label="فريق المشروع">
+    <button class="popup-close" id="team-close" aria-label="إغلاق">✕</button>
+    <h2>فريق <span>العمل</span></h2>
+    <p class="popup-sub">مختبر هندسة البرمجيات العملي</p>
+    <div class="popup-member"><span class="popup-number">01</span><span class="popup-name">علي لؤي حازم الجبوري</span></div>
+    <div class="popup-member"><span class="popup-number">02</span><span class="popup-name">علي صلاح محسن</span></div>
+    <div class="popup-member"><span class="popup-number">03</span><span class="popup-name">مرتضى نبيل نور</span></div>
+    <div class="popup-timer"><i></i></div>
   </div>
+  <script>
+    (function () {
+      var DURATION = 20000;
+      var link = document.getElementById('team-link');
+      var popup = document.getElementById('team-popup');
+      var closeBtn = document.getElementById('team-close');
+      var timer = null;
+
+      function openPopup() {
+        clearTimeout(timer);
+        popup.classList.remove('open');
+        void popup.offsetWidth;
+        popup.classList.add('open');
+        link.setAttribute('aria-expanded', 'true');
+        timer = setTimeout(closePopup, DURATION);
+      }
+      function closePopup() {
+        clearTimeout(timer);
+        popup.classList.remove('open');
+        link.setAttribute('aria-expanded', 'false');
+      }
+
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        openPopup();
+      });
+      closeBtn.addEventListener('click', closePopup);
+    })();
+  </script>
 </body>
 </html>
