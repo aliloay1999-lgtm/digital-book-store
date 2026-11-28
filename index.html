@@ -395,11 +395,12 @@
       });
       var isDragging = false, startY = 0, startX = 0, scrollTopStart = 0, scrollLeftStart = 0;
       rBody.addEventListener('mousedown', function (e) {
-        if (!pdfDoc) return;
+        if (e.button !== 0) return;
+        e.preventDefault();
         isDragging = true;
         rBody.classList.add('dragging');
-        startY = e.pageY - rBody.offsetTop;
-        startX = e.pageX - rBody.offsetLeft;
+        startY = e.clientY;
+        startX = e.clientX;
         scrollTopStart = rBody.scrollTop;
         scrollLeftStart = rBody.scrollLeft;
       });
@@ -407,13 +408,11 @@
         isDragging = false;
         rBody.classList.remove('dragging');
       });
-      rBody.addEventListener('mousemove', function (e) {
+      window.addEventListener('mousemove', function (e) {
         if (!isDragging) return;
         e.preventDefault();
-        var y = e.pageY - rBody.offsetTop;
-        var x = e.pageX - rBody.offsetLeft;
-        rBody.scrollTop = scrollTopStart - (y - startY);
-        rBody.scrollLeft = scrollLeftStart - (x - startX);
+        rBody.scrollTop = scrollTopStart - (e.clientY - startY);
+        rBody.scrollLeft = scrollLeftStart - (e.clientX - startX);
       });
 
       var pinchStartDist = 0, pinchStartZoom = 1, pinchScale = 1;
@@ -458,6 +457,41 @@
           }
         }
       });
+      })();
+      (function () {
+        var el = document.getElementById('reader-body');
+        if (!el) return;
+        var down = false, sy = 0, sx = 0, st = 0, sl = 0;
+
+        el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+        el.addEventListener('mousedown', function (e) {
+          if (e.button !== 0) return;
+          down = true;
+          sy = e.clientY;
+          sx = e.clientX;
+          st = el.scrollTop;
+          sl = el.scrollLeft;
+          el.classList.add('edge-grabbing');
+          e.preventDefault();
+        }, true);
+
+        document.addEventListener('mousemove', function (e) {
+          if (!down) return;
+          if ((e.buttons & 1) === 0) {
+            down = false;
+            el.classList.remove('edge-grabbing');
+            return;
+          }
+          el.scrollTop = st - (e.clientY - sy);
+          el.scrollLeft = sl - (e.clientX - sx);
+        }, true);
+
+        document.addEventListener('mouseup', function () {
+          if (!down) return;
+          down = false;
+          el.classList.remove('edge-grabbing');
+        }, true);
       })();
     })();
   </script>

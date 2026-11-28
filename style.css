@@ -477,3 +477,14 @@ img, canvas {
 .reader-body.dragging {
   cursor: grabbing;
 }
+.reader-body {
+  -ms-overflow-style: auto;
+  -ms-touch-action: pan-x pan-y;
+  cursor: -webkit-grab !important;
+  cursor: grab !important;
+}
+.reader-body.edge-grabbing,
+.reader-body.edge-grabbing * {
+  cursor: -webkit-grabbing !important;
+  cursor: grabbing !important;
+}
