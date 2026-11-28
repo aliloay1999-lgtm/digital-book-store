@@ -35,7 +35,8 @@ a { color: inherit; text-decoration: none; }
 .main-nav a:hover, .main-nav .active { color: white; }
 .header-button { border: 1px solid rgba(57,197,255,.5); padding: 10px 17px; border-radius: 999px; font-size: 13px; }
 .header-button span { color: var(--cyan); margin-right: 8px; }
-.hero-poster {
+.hero-poster { 
+  position: relative;
   width: 100%;
   overflow: hidden;
   line-height: 1.35;
@@ -43,7 +44,7 @@ a { color: inherit; text-decoration: none; }
 }
 .poster-background {
   display: block;
-  width: auto;
+  width: 100%;
   height: auto;
 }
 .poster-intro {
@@ -90,7 +91,7 @@ a { color: inherit; text-decoration: none; }
 .poster-button span { font-size: 20px; }
 .poster-feature {
   position: absolute;
-  top: 115%;
+  top: 76.4%;
   width: 21.5%;
   text-align: center;
   color: #f5faff;
@@ -110,5 +111,5 @@ a { color: inherit; text-decoration: none; }
 }
 .feature-one { left: 2.6%; }
 .feature-two { left: 26.1%; }
-.feature-three { left: 26.1%; }
+.feature-three { left: 49.7%; }
 .feature-four { left: 73.4%; }
