@@ -257,7 +257,7 @@
         }
       }
 
-      function openReader(url, title) {
+     function openReader(url, title) {
         lastFocus = document.activeElement;
         rTitle.textContent = title;
         reader.classList.add('open');
@@ -266,12 +266,9 @@
         status('جاري تحميل الملزمة...');
         loadLib(function (ok) {
           if (!ok) return iframeFallback(url);
-         window.pdfjsLib.getDocument({
-            url: url,
-            cMapUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/',
-            cMapPacked: true,
-            standardFontDataUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/'
-          }).promise.then(function (doc) {
+          window.pdfjsLib.getDocument(url).promise.then(function (doc) {
+            pdfDoc = doc; renderAll();
+          }).catch(function (err) {
             if (err && err.name === 'MissingPDFException') {
               status('هذه الملزمة غير متوفرة بعد.');
             } else {
