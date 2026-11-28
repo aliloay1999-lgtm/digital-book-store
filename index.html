@@ -169,6 +169,15 @@
     <div class="popup-member"><span class="popup-number">03</span><span class="popup-name">مرتضى نبيل نور</span></div>
     <div class="popup-timer"><i></i></div>
   </div>
+  <div class="reader" id="pdf-reader" role="dialog" aria-modal="true" aria-label="قراءة الملزمة">
+    <div class="reader-bar">
+      <button class="reader-btn" id="reader-close" aria-label="إغلاق">✕</button>
+      <div class="reader-title" id="reader-title"></div>
+      <button class="reader-btn" id="zoom-out" aria-label="تصغير">−</button>
+      <button class="reader-btn" id="zoom-in" aria-label="تكبير">+</button>
+    </div>
+    <div class="reader-body" id="reader-body"></div>
+  </div>
   <script>
     (function () {
       var DURATION = 20000;
@@ -196,6 +205,127 @@
         openPopup();
       });
       closeBtn.addEventListener('click', closePopup);
+
+      var FILES = [
+        'assets/pdfs/lecture-1.pdf',
+        'assets/pdfs/lecture-2.pdf',
+        'assets/pdfs/lecture-3.pdf',
+        'assets/pdfs/lab-1.pdf',
+        'assets/pdfs/lecture-4.pdf'
+      ];
+      var PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+      var WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+      var reader = document.getElementById('reader');
+      var rBody = document.getElementById('reader-body');
+      var rTitle = document.getElementById('reader-title');
+      var pdfDoc = null, zoom = 1, token = 0, lastFocus = null;
+
+      function loadLib(cb) {
+        if (window.pdfjsLib) return cb(true);
+        var s = document.createElement('script');
+        s.src = PDFJS;
+        s.onload = function () { window.pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER; cb(true); };
+        s.onerror = function () { cb(false); };
+        document.head.appendChild(s);
+      }
+      function status(msg) { rBody.innerHTML = '<p class="reader-status">' + msg + '</p>'; }
+      function iframeFallback(url) {
+        rBody.innerHTML = '<iframe src="' + url + '#toolbar=0&navpanes=0" title="ملزمة"></iframe>';
+      }
+
+      async function renderAll() {
+        var my = ++token;
+        rBody.innerHTML = '';
+        var width = Math.min(rBody.clientWidth - 20, 1000) * zoom;
+        var dpr = window.devicePixelRatio || 1;
+        for (var i = 1; i <= pdfDoc.numPages; i++) {
+          if (my !== token) return;
+          var page = await pdfDoc.getPage(i);
+          var base = page.getViewport({ scale: 1 });
+          var scale = width / base.width;
+          var vp = page.getViewport({ scale: scale * dpr });
+          var c = document.createElement('canvas');
+          c.width = vp.width; c.height = vp.height;
+          c.style.width = width + 'px';
+          c.style.height = (vp.height / dpr) + 'px';
+          rBody.appendChild(c);
+          await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+        }
+      }
+
+      function openReader(url, title) {
+        lastFocus = document.activeElement;
+        rTitle.textContent = title;
+        reader.classList.add('open');
+        document.body.classList.add('reader-lock');
+        pdfDoc = null; zoom = 1; token++;
+        status('جاري تحميل الملزمة...');
+        loadLib(function (ok) {
+          if (!ok) return iframeFallback(url);
+          window.pdfjsLib.getDocument(url).promise.then(function (doc) {
+            pdfDoc = doc; renderAll();
+          }).catch(function (err) {
+            if (err && err.name === 'MissingPDFException') {
+              status('هذه الملزمة غير متوفرة بعد.');
+            } else {
+              iframeFallback(url);
+            }
+          });
+        });
+      }
+      function closeReader() {
+        token++;
+        reader.classList.remove('open');
+        document.body.classList.remove('reader-lock');
+        rBody.innerHTML = '';
+        pdfDoc = null;
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+
+      document.querySelectorAll('.book-grid .book-card').forEach(function (card, i) {
+        if (!FILES[i]) return;
+        card.classList.add('readable');
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        var info = card.querySelector('.book-info');
+        var hint = document.createElement('span');
+        hint.className = 'read-hint';
+        hint.textContent = 'اضغط للقراءة ←';
+        info.appendChild(hint);
+        var name = card.querySelector('h3').textContent;
+        function go() { openReader(FILES[i], name); }
+        card.addEventListener('click', go);
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+        });
+      });
+
+      document.getElementById('reader-close').addEventListener('click', closeReader);
+      document.getElementById('zoom-in').addEventListener('click', function () {
+        if (pdfDoc && zoom < 2.5) { zoom += .25; renderAll(); }
+      });
+      document.getElementById('zoom-out').addEventListener('click', function () {
+        if (pdfDoc && zoom > .5) { zoom -= .25; renderAll(); }
+      });
+
+      reader.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      document.addEventListener('keydown', function (e) {
+        if (!reader.classList.contains('open')) return;
+        if (e.key === 'Escape') closeReader();
+        if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'p' || e.key === 'S' || e.key === 'P')) e.preventDefault();
+      });
+
+      document.querySelectorAll('.glow-icon').forEach(function (icon) {
+        icon.addEventListener('click', function () {
+          icon.classList.remove('lit');
+          void icon.offsetWidth;
+          icon.classList.add('lit');
+        });
+        icon.addEventListener('animationend', function (e) {
+          if (e.animationName === 'iconLight') icon.classList.remove('lit');
+        });
+      });
     })();
   </script>
 </body>
