@@ -229,3 +229,36 @@ a { color: inherit; text-decoration: none; }
 }
 .team-popup.open .popup-timer i { animation: drain 20s linear forwards; }
 @keyframes drain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 18px; padding: 12px 20px; border-radius: 7px; font-size: 14px; font-weight: 700; transition: transform .2s, background .2s; }
+.button:hover { transform: translateY(-3px); }
+.button-primary { background: linear-gradient(110deg, #0877f9, #20b7f5); box-shadow: 0 9px 25px rgba(0,125,255,.2); }
+
+.about-strip { margin: 0; padding: 55px 7%; display: block; align-items: center; gap: 25px; background: linear-gradient(100deg, #0b2a4e, #0a1a31); border-top: 1px solid var(--line); }
+.about-symbol { display: grid; place-items: center; width: 58px; height: 58px; flex: 0 0 58px; border-radius: 15px; color: var(--cyan); background: rgba(22,140,255,.14); font-size: 28px; }
+.about-strip > div:nth-child(2) { flex: 1; }
+.about-strip h2 { margin-top: 7px; font-size: 26px; line-height: 1.2; }
+.about-strip h2 span { color: var(--cyan); }
+.about-strip p:last-child { max-width: 650px; margin-top: 8px; color: var(--muted); font-size: 13px; }
+
+.development-section { padding: 70px 7% 80px; background: #07172d; border-top: 1px solid var(--line); }
+.development-heading { text-align: center; margin-bottom: 34px; }
+.development-heading h2 { margin-top: 7px; font-size: 34px; line-height: 1.2; }
+.development-heading h2 span { color: var(--cyan); }
+.development-intro { max-width: 560px; margin: 10px auto 0; color: var(--muted); font-size: 15px; }
+.issue-list { display: grid; grid-template-columns: repeat(4, 380px); gap: 20px; }
+.issue-card {
+  padding: 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(17,48,83,.9), rgba(8,25,48,.9));
+  transition: transform .25s, border-color .25s;
+}
+.issue-card:hover { transform: translateY(-6px); border-color: rgba(57,197,255,.6); }
+.issue-card h3 { margin-bottom: 10px; font-size: 17px; }
+.issue-card p { color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+footer { min-height: 85px; padding: 20px 7%; display: block; justify-content: space-between; align-items: center; gap: 20px; background: #040e1d; border-top: 1px solid var(--line); }
+.footer-brand { font-size: 16px; }
+.footer-brand .brand-icon { font-size: 27px; }
+footer p, .back-top { color: #91a6c1; font-size: 11px; }
+.back-top:hover { color: var(--cyan); }
