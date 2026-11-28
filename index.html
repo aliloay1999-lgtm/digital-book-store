@@ -493,6 +493,134 @@
           el.classList.remove('edge-grabbing');
         }, true);
       })();
+      (function () {
+        var booksSection = document.getElementById('books');
+        if (booksSection) {
+          var cards = Array.from(booksSection.querySelectorAll('.book-card, article'));
+          if (cards.length) {
+            var controls = document.createElement('div');
+            controls.className = 'lib-controls';
+            controls.innerHTML =
+              '<input type="search" class="lib-search" placeholder="ابحث عن ملزمة أو مادة..." />' +
+              '<div class="lib-filters">' +
+                '<button type="button" class="lib-filter-btn active" data-cat="all">الكل</button>' +
+                '<button type="button" class="lib-filter-btn" data-cat="برمجيات">برمجيات</button>' +
+                '<button type="button" class="lib-filter-btn" data-cat="أمن">أمن سيبراني</button>' +
+                '<button type="button" class="lib-filter-btn" data-cat="شبكات">شبكات</button>' +
+              '</div>';
+            var grid = cards[0].parentElement;
+            grid.parentElement.insertBefore(controls, grid);
+
+            var searchInput = controls.querySelector('.lib-search');
+            var filterBtns = controls.querySelectorAll('.lib-filter-btn');
+            var activeCat = 'all';
+
+            function applyFilter() {
+              var q = searchInput.value.trim().toLowerCase();
+              cards.forEach(function (card) {
+                var txt = card.textContent.toLowerCase();
+                var matchQ = !q || txt.indexOf(q) !== -1;
+                var matchCat = activeCat === 'all' || txt.indexOf(activeCat) !== -1;
+                card.style.display = (matchQ && matchCat) ? '' : 'none';
+              });
+            }
+
+            searchInput.addEventListener('input', applyFilter);
+            filterBtns.forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                filterBtns.forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                activeCat = btn.getAttribute('data-cat');
+                applyFilter();
+              });
+            });
+          }
+        }
+
+        var readerEl = document.getElementById('reader') || document.querySelector('.reader');
+        var bodyEl = document.getElementById('reader-body') || document.querySelector('.reader-body');
+        var titleEl = document.getElementById('reader-title') || document.querySelector('.reader-title');
+        if (!readerEl || !bodyEl) return;
+
+        var modeBar = document.createElement('div');
+        modeBar.className = 'reader-mode-bar';
+        modeBar.innerHTML =
+          '<button type="button" class="reader-mode-btn active" data-mode="normal">عادي</button>' +
+          '<button type="button" class="reader-mode-btn" data-mode="dark">ليلي داكن</button>' +
+          '<button type="button" class="reader-mode-btn" data-mode="sepia">ورقي دافئ</button>';
+        bodyEl.parentElement.insertBefore(modeBar, bodyEl);
+
+        var modeBtns = modeBar.querySelectorAll('.reader-mode-btn');
+        modeBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            modeBtns.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            bodyEl.classList.remove('mode-dark', 'mode-sepia');
+            var m = btn.getAttribute('data-mode');
+            if (m === 'dark') bodyEl.classList.add('mode-dark');
+            if (m === 'sepia') bodyEl.classList.add('mode-sepia');
+          });
+        });
+
+       var hudBar = document.createElement('div');
+        hudBar.className = 'cyber-badge-bar';
+        hudBar.innerHTML =
+          '<div class="cyber-hud-btn" aria-hidden="true">' +
+            '<div class="hud-scanline"></div>' +
+            '<span class="hud-dot"></span>' +
+            '<span class="hud-title">تصميم علي الجبوري</span>' +
+          '</div>';
+        bodyEl.parentElement.insertBefore(hudBar, bodyEl);
+
+        var toast = document.createElement('div');
+        toast.className = 'resume-toast';
+        document.body.appendChild(toast);
+
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add('show');
+          setTimeout(function () { toast.classList.remove('show'); }, 2600);
+        }
+
+        function getKey() {
+          return 'pdf_pos_' + (titleEl ? titleEl.textContent.trim() : 'default');
+        }
+
+        var saveTimer = null;
+        bodyEl.addEventListener('scroll', function () {
+          if (!readerEl.classList.contains('open')) return;
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(function () {
+            if (bodyEl.scrollTop > 40) {
+              try { localStorage.setItem(getKey(), String(bodyEl.scrollTop)); } catch (e) {}
+            }
+          }, 300);
+        });
+
+        var restoredKey = '';
+        var obs = new MutationObserver(function () {
+          if (!readerEl.classList.contains('open')) {
+            restoredKey = '';
+            return;
+          }
+          if (bodyEl.querySelector('canvas')) {
+            var k = getKey();
+            if (restoredKey === k) return;
+            restoredKey = k;
+            try {
+              var savedPos = parseInt(localStorage.getItem(k) || '0', 10);
+              if (savedPos > 40) {
+                setTimeout(function () {
+                  bodyEl.scrollTop = savedPos;
+                  showToast('✦ تم متابعة القراءة من حيث توقفت');
+                }, 250);
+              }
+            } catch (e) {}
+          }
+        });
+        obs.observe(bodyEl, { childList: true });
+        obs.observe(readerEl, { attributes: true, attributeFilter: ['class'] });
+      })();
     })();
   </script>
 </body>
