@@ -931,9 +931,11 @@ function openAddSubjectModal() {
     <input id="sub-icon" value="🔐" />
     <label>عنوان أول ملزمة (اختياري):</label>
     <input id="sub-lec-title" placeholder="الملزمة الأولى" />
-    <label>رابط الملزمة (PDF / Drive):</label>
+    <label>اختر ملف الملزمة من جهازك (PDF / Word / PPT):</label>
+    <input type="file" id="sub-lec-file" accept=".pdf,.doc,.docx,.ppt,.pptx" />
+    <label>أو الصق رابط مباشر (اختياري):</label>
     <input id="sub-lec-url" placeholder="https://..." />
-    <button class="btn" style="width:100%;" onclick="saveNewSubject()">حفظ المادة</button>
+    <button class="btn" style="width:100%;" onclick="saveNewSubject()">حفظ المادة ورفع الملزمة</button>
   `);
 }
 
@@ -941,13 +943,34 @@ async function saveNewSubject() {
   const name = document.getElementById('sub-name').value.trim();
   const icon = document.getElementById('sub-icon').value.trim() || '📘';
   const lecTitle = document.getElementById('sub-lec-title').value.trim();
-  const lecUrl = document.getElementById('sub-lec-url').value.trim();
+  const fileInput = document.getElementById('sub-lec-file');
+  let lecUrl = document.getElementById('sub-lec-url').value.trim();
+
   if (!name) return toast('أدخل اسم المادة');
-  const lectures = (lecTitle && lecUrl) ? [{ title: lecTitle, url: lecUrl }] : [];
+
+  if (fileInput.files && fileInput.files[0]) {
+    const file = fileInput.files[0];
+    if (file.size > 15 * 1024 * 1024) return toast('حجم الملف كبير جداً (الحد الأقصى 15 ميجابايت)');
+    toast('جاري رفع الملزمة من جهازك... انتظر قليلاً');
+    const base64 = await new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.readAsDataURL(file);
+    });
+    const upRes = await api('uploadLecture', {
+      fileBase64: base64,
+      fileName: file.name,
+      mimeType: file.type
+    });
+    if (!upRes.success) return toast(upRes.message || 'فشل رفع الملف');
+    lecUrl = upRes.url;
+  }
+
+  const lectures = lecUrl ? [{ title: lecTitle || 'الملزمة الأولى', url: lecUrl }] : [];
   const res = await api('saveSubject', { name, icon, lectures, questions: [] });
   if (res.success) {
     closeModal();
-    toast('تمت إضافة المادة بنجاح');
+    toast('تمت إضافة المادة ورفع الملزمة بنجاح ✅');
     loadStaffTab('subjects_mgr');
   }
 }
