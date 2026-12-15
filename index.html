@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1f4d" />
   <title>منصة النسور السيبرانية | جامعة النسور الأهلية</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #050b18;
-      --card: rgba(15, 23, 42, 0.72);
+      --card: rgba(15, 23, 42, 0.78);
       --border: rgba(56, 189, 248, 0.28);
       --accent: #38bdf8;
       --accent2: #818cf8;
@@ -17,74 +18,108 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
     }
-    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    * { box-sizing: border-box; font-family: 'Cairo', system-ui, sans-serif; }
     body {
       margin: 0; min-height: 100vh; color: var(--text);
       background: radial-gradient(circle at top right, #0c1f3d 0%, var(--bg) 55%, #020617 100%);
       overflow-x: hidden;
     }
     .hidden { display: none !important; }
+
+    /* الإطار المضيء من تصميمك القديم */
+    .page-glow {
+      pointer-events: none; position: fixed; inset: 0; z-index: 9998;
+      animation: frameGlow 5s ease-in-out infinite;
+    }
+    @keyframes frameGlow {
+      0%, 100% {
+        box-shadow: inset 0 0 0 2px rgba(99,179,255,.10),
+                    inset 0 0 30px 4px rgba(99,179,255,.10);
+      }
+      50% {
+        box-shadow: inset 0 0 0 2px rgba(168,130,255,.55),
+                    inset 0 0 40px 8px rgba(120,170,255,.35);
+      }
+    }
+
     .glass {
       background: var(--card); backdrop-filter: blur(16px);
       border: 1px solid var(--border); border-radius: 18px;
       box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
     }
     .container { max-width: 1150px; margin: 0 auto; padding: 20px; }
+    #view-student { padding-bottom: 95px; } /* مساحة أمان لزر الدعم العائم */
     h1, h2, h3, h4 { margin: 0 0 10px; }
+
     .btn {
       background: linear-gradient(135deg, var(--accent), var(--accent2));
       color: #020617; border: none; padding: 10px 18px; border-radius: 12px;
       font-weight: 700; cursor: pointer; transition: 0.2s; font-size: 14px;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
-    .btn-outline {
-      background: transparent; color: var(--accent);
-      border: 1px solid var(--accent);
-    }
+    .btn-outline { background: rgba(56,189,248,0.08); color: var(--accent); border: 1px solid var(--accent); }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-success { background: var(--success); color: #020617; }
-    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 9px; }
+
     input, select, textarea {
       width: 100%; padding: 11px 14px; border-radius: 10px;
       border: 1px solid rgba(148, 163, 184, 0.25); background: rgba(2, 6, 23, 0.75);
       color: var(--text); margin-bottom: 12px; font-size: 14px; outline: none;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
     .badge {
       display: inline-block; padding: 3px 10px; border-radius: 999px;
       font-size: 12px; font-weight: 700; background: rgba(56,189,248,0.15); color: var(--accent);
     }
 
     /* Landing Portals */
-    .hero { text-align: center; padding: 40px 15px 25px; }
-    .hero h1 { font-size: 32px; background: linear-gradient(90deg, #38bdf8, #a5b4fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { color: var(--muted); margin: 5px 0 0; }
-    .portals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 25px; }
-    .portal-card {
-      padding: 28px 20px; text-align: center; cursor: pointer; transition: 0.25s;
+    .hero { text-align: center; padding: 38px 15px 22px; }
+    .hero h1 {
+      font-size: 34px; font-weight: 900;
+      background: linear-gradient(90deg, #38bdf8, #a5b4fc);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
+    .hero p { color: var(--muted); margin: 6px 0 0; }
+    .portals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 25px; }
+    .portal-card { padding: 28px 20px; text-align: center; cursor: pointer; transition: 0.25s; }
     .portal-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 0 25px rgba(56,189,248,0.25); }
     .portal-icon { font-size: 42px; margin-bottom: 10px; }
 
-    /* Topbar */
+    /* Topbar المرتب */
     .topbar {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 20px; margin-bottom: 20px; position: sticky; top: 10px; z-index: 50;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 18px; margin-bottom: 20px; position: sticky; top: 10px; z-index: 50;
+      flex-wrap: wrap;
     }
+    .brand-box { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #020617; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 900; flex-shrink: 0;
+    }
+    .topbar-user { display: flex; align-items: center; gap: 10px; }
     .avatar-btn {
       display: flex; align-items: center; gap: 10px; cursor: pointer;
       background: rgba(56,189,248,0.1); padding: 5px 12px 5px 6px; border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border); transition: 0.2s;
     }
+    .avatar-btn:hover { border-color: var(--accent); }
     .avatar-img {
-      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--accent); background: #1e293b;
+      width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--accent); background: #1e293b; flex-shrink: 0;
     }
+    .user-meta { line-height: 1.25; }
+    .user-meta #top-name { font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .user-meta #top-id { font-size: 11px; color: var(--accent); white-space: nowrap; }
 
     /* News Box */
-    .news-box { padding: 18px; margin-bottom: 22px; border-right: 4px solid var(--accent); }
+    .news-box { padding: 18px; margin-bottom: 24px; border-right: 4px solid var(--accent); }
     .news-scroll {
-      max-height: 210px; overflow-y: auto; padding-left: 8px;
+      max-height: 200px; overflow-y: auto; padding-left: 8px;
       scrollbar-width: thin; scrollbar-color: var(--accent) transparent;
     }
     .news-item {
@@ -93,26 +128,48 @@
     }
     .news-item p { margin: 6px 0 0; line-height: 1.7; white-space: pre-line; font-size: 14px; color: #e2e8f0; }
 
-    /* Subjects Grid */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
-    .subject-card { padding: 20px; cursor: pointer; transition: 0.2s; text-align: center; }
-    .subject-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    /* بطاقات المواد بشكل الكتب الملونة من تصميمك القديم */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+    .book-card {
+      padding: 0; overflow: hidden; cursor: pointer; transition: 0.25s;
+      display: flex; flex-direction: column;
+    }
+    .book-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 14px 30px rgba(56,189,248,0.2); }
+    .book-cover {
+      padding: 22px 16px; text-align: center; position: relative;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 135px; color: #fff;
+    }
+    .cover-0 { background: linear-gradient(135deg, #0284c7, #1e3a8a); }
+    .cover-1 { background: linear-gradient(135deg, #7c3aed, #312e81); }
+    .cover-2 { background: linear-gradient(135deg, #0d9488, #115e59); }
+    .cover-3 { background: linear-gradient(135deg, #ea580c, #9a3412); }
+    .cover-num {
+      position: absolute; top: 10px; right: 12px; font-size: 11px; font-weight: 800;
+      background: rgba(0,0,0,0.28); padding: 2px 8px; border-radius: 999px;
+    }
+    .cover-icon { font-size: 42px; margin-bottom: 6px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35)); }
+    .cover-line { width: 42px; height: 3px; background: rgba(255,255,255,0.45); border-radius: 99px; margin-top: 6px; }
+    .book-info { padding: 14px; text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .book-info h3 { font-size: 16px; margin: 0; color: #f8fafc; }
 
     /* Modals */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(6px);
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(6px);
       display: flex; align-items: center; justify-content: center; z-index: 100; padding: 15px;
     }
     .modal { width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; padding: 24px; position: relative; }
+    .modal-wide { max-width: 920px; width: 96%; padding: 16px; }
     .close-x {
-      position: absolute; top: 14px; left: 16px; background: rgba(255,255,255,0.08);
+      position: absolute; top: 14px; left: 16px; background: rgba(255,255,255,0.1);
       border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 16px;
     }
+    .pdf-frame { width: 100%; height: 70vh; border: none; border-radius: 12px; background: #0f172a; margin-top: 10px; }
 
     /* Floating Support Button */
     .fab-support {
-      position: fixed; bottom: 22px; left: 22px; z-index: 90;
-      display: flex; align-items: center; gap: 8px; padding: 12px 18px;
+      position: fixed; bottom: 20px; left: 20px; z-index: 90;
+      display: flex; align-items: center; gap: 8px; padding: 11px 18px;
       border-radius: 999px; background: linear-gradient(135deg, #0ea5e9, #6366f1);
       color: #fff; font-weight: 700; border: none; cursor: pointer;
       box-shadow: 0 8px 25px rgba(14,165,233,0.45);
@@ -137,24 +194,27 @@
       position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
       background: #0f172a; border: 1px solid var(--accent); color: #fff;
       padding: 10px 22px; border-radius: 12px; z-index: 200; font-weight: 700;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6); text-align: center;
     }
-    /* تنسيق الموبايل - حجم متناسق ومرتب */
+
+    /* تنسيق الموبايل المرتب */
     @media (max-width: 600px) {
       .container { padding: 12px; }
-      .hero { padding: 16px 8px 12px; }
-      .hero h1 { font-size: 22px; line-height: 1.4; }
+      .hero { padding: 18px 8px 12px; }
+      .hero h1 { font-size: 24px; }
       .hero p { font-size: 12px; }
-      .badge { font-size: 10px; padding: 3px 8px; }
       .portals-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
       .portal-card { padding: 16px 10px; border-radius: 14px; }
-      .portal-icon { font-size: 28px; margin-bottom: 6px; }
-      .portal-card h3 { font-size: 14px; margin-bottom: 4px; }
-      .portal-card p { font-size: 11px !important; line-height: 1.4; margin: 0; }
-      .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .subject-card { padding: 14px 10px; }
-      .topbar { padding: 8px 12px; gap: 8px; }
-      .avatar-img { width: 34px; height: 34px; }
+      .portal-icon { font-size: 30px; margin-bottom: 6px; }
+      .portal-card h3 { font-size: 14px; }
+      .portal-card p { font-size: 11px !important; line-height: 1.4; }
+      .topbar { padding: 10px 12px; gap: 10px; }
+      .topbar-user { width: 100%; justify-content: space-between; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .book-cover { min-height: 105px; padding: 16px 10px; }
+      .cover-icon { font-size: 34px; }
+      .book-info { padding: 10px 8px; }
+      .book-info h3 { font-size: 14px; }
       .fab-support { bottom: 14px; left: 14px; padding: 9px 14px; font-size: 12px; }
       .modal { padding: 16px; }
     }
@@ -162,6 +222,7 @@
 </head>
 <body>
 
+<div class="page-glow" aria-hidden="true"></div>
 <div id="toast" class="hidden"></div>
 
 <!-- ==================== LANDING SCREEN (4 PORTALS) ==================== -->
@@ -199,16 +260,19 @@
 <!-- ==================== STUDENT PORTAL ==================== -->
 <div id="view-student" class="container hidden">
   <div class="glass topbar">
-    <div>
-      <strong style="color:var(--accent);font-size:17px;">🛡️ منصة النسور السيبرانية</strong>
-      <div style="font-size:12px;color:var(--muted);">قسم هندسة تقنيات الأمن السيبراني</div>
+    <div class="brand-box">
+      <div class="brand-icon">🛡️</div>
+      <div>
+        <strong style="color:var(--accent);font-size:16px;display:block;">منصة النسور السيبرانية</strong>
+        <span style="font-size:11px;color:var(--muted);">قسم هندسة تقنيات الأمن السيبراني</span>
+      </div>
     </div>
-    <div style="display:flex;align-items:center;gap:10px;">
+    <div class="topbar-user">
       <div class="avatar-btn" onclick="openProfileModal()">
         <img id="top-avatar" class="avatar-img" src="" alt="صورة الطالب" />
-        <div>
-          <div id="top-name" style="font-size:13px;font-weight:700;"></div>
-          <div id="top-id" style="font-size:11px;color:var(--accent);"></div>
+        <div class="user-meta">
+          <div id="top-name"></div>
+          <div id="top-id"></div>
         </div>
       </div>
       <button class="btn btn-outline btn-sm" onclick="logout()">خروج</button>
@@ -226,21 +290,21 @@
 
   <!-- Subjects List -->
   <div id="student-subjects-section">
-    <h3 style="margin-bottom:14px;">📚 المواد الدراسية</h3>
+    <h3 style="margin-bottom:14px;">📚 مكتبة المواد الدراسية</h3>
     <div id="subjects-grid" class="grid-3"></div>
   </div>
 
   <!-- Single Subject Details -->
   <div id="student-subject-detail" class="hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
       <h2 id="detail-subject-title"></h2>
-      <button class="btn btn-outline" onclick="backToSubjects()">⬅ الرجوع للقائمة</button>
+      <button class="btn btn-outline btn-sm" onclick="backToSubjects()">⬅ الرجوع للمواد</button>
     </div>
     <div class="tabs">
       <button id="tab-lec" class="tab-btn active" onclick="switchSubjectTab('lectures')">📄 الملازم والمحاضرات</button>
       <button id="tab-q" class="tab-btn" onclick="switchSubjectTab('questions')">❓ الأسئلة ونمط الدكتور</button>
     </div>
-    <div id="detail-content" class="glass" style="padding:20px;"></div>
+    <div id="detail-content" class="glass" style="padding:18px;"></div>
   </div>
 
   <!-- Floating Support Button -->
@@ -258,12 +322,12 @@
   </div>
 
   <div id="staff-tabs" class="tabs"></div>
-  <div id="staff-content" class="glass" style="padding:22px;"></div>
+  <div id="staff-content" class="glass" style="padding:20px;"></div>
 </div>
 
 <!-- ==================== MODALS ==================== -->
 <div id="modal-backdrop" class="modal-backdrop hidden">
-  <div class="glass modal">
+  <div id="modal-box" class="glass modal">
     <button class="close-x" onclick="closeModal()">✕</button>
     <div id="modal-body"></div>
   </div>
@@ -304,12 +368,15 @@ function toast(msg) {
   setTimeout(() => el.classList.add('hidden'), 3500);
 }
 
-function openModal(html) {
+function openModal(html, isWide = false) {
+  const box = document.getElementById('modal-box');
+  box.classList.toggle('modal-wide', isWide);
   document.getElementById('modal-body').innerHTML = html;
   document.getElementById('modal-backdrop').classList.remove('hidden');
 }
 function closeModal() {
   document.getElementById('modal-backdrop').classList.add('hidden');
+  document.getElementById('modal-box').classList.remove('modal-wide');
 }
 
 function showView(id) {
@@ -373,9 +440,9 @@ function openStudentRegisterForm() {
     <h3>📝 إكمال بيانات الطالب الجديد</h3>
     <p style="color:var(--muted);font-size:12px;">يُمنع استخدام الأسماء المزيفة أو الألقاب، والصورة الشخصية بخلفية بيضاء إجبارية.</p>
     <label>الاسم الثلاثي الحقيقي:</label>
-    <input type="text" id="reg-name" placeholder="مثال: علي لؤي حازم" />
+    <input type="text" id="reg-name" placeholder="مثال: أحمد محمد حسن" />
     <label>المنطقة / السكن:</label>
-    <input type="text" id="reg-area" placeholder="مثال: بغداد / الغزالية" />
+    <input type="text" id="reg-area" placeholder="مثال: بغداد / المنصور" />
     <label>تاريخ الميلاد:</label>
     <input type="date" id="reg-dob" />
     <label>الصورة الشخصية (خلفية بيضاء إجبارية):</label>
@@ -403,7 +470,6 @@ function verifyWhiteBgPhoto(input, statusId, onReady) {
       ctx.drawImage(img, 0, 0, w, h);
       const data = ctx.getImageData(0, 0, w, h).data;
 
-      // فحص حواف الصورة للتأكد أن الخلفية بيضاء
       let borderPixels = 0, whiteBorder = 0;
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
@@ -486,12 +552,18 @@ async function loadSubjects() {
     return;
   }
   allSubjects = res.subjects;
-  grid.innerHTML = allSubjects.map(s => `
-    <div class="glass subject-card" onclick="openSubject('${s.id}')">
-      <div style="font-size:38px;margin-bottom:8px;">${s.icon || '📘'}</div>
-      <h3>${s.name}</h3>
-      <span class="badge">${(s.lectures||[]).length} ملازم • ${(s.questions||[]).length} أسئلة</span>
-    </div>
+  grid.innerHTML = allSubjects.map((s, idx) => `
+    <article class="glass book-card" onclick="openSubject('${s.id}')">
+      <div class="book-cover cover-${idx % 4}">
+        <span class="cover-num">${String(idx + 1).padStart(2, '0')}</span>
+        <div class="cover-icon">${s.icon || '📘'}</div>
+        <span class="cover-line"></span>
+      </div>
+      <div class="book-info">
+        <h3>${s.name}</h3>
+        <div><span class="badge">${(s.lectures||[]).length} ملازم • ${(s.questions||[]).length} أسئلة</span></div>
+      </div>
+    </article>
   `).join('');
 }
 
@@ -511,6 +583,20 @@ function backToSubjects() {
   document.getElementById('student-subjects-section').classList.remove('hidden');
 }
 
+function openLectureReader(url, title) {
+  let previewUrl = url;
+  if (url.includes('drive.google.com')) {
+    previewUrl = url.replace(/\/view.*$/, '/preview').replace(/\/edit.*$/, '/preview');
+  }
+  openModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-left:38px;gap:10px;flex-wrap:wrap;">
+      <h3 style="margin:0;font-size:16px;">📄 ${title}</h3>
+      <a class="btn btn-outline btn-sm" href="${url}" target="_blank" rel="noopener">فتح بنافذة خارجية ↗</a>
+    </div>
+    <iframe class="pdf-frame" src="${previewUrl}" allow="autoplay"></iframe>
+  `, true);
+}
+
 function switchSubjectTab(tab) {
   document.getElementById('tab-lec').classList.toggle('active', tab === 'lectures');
   document.getElementById('tab-q').classList.toggle('active', tab === 'questions');
@@ -518,9 +604,9 @@ function switchSubjectTab(tab) {
   if (tab === 'lectures') {
     const lecs = selectedSubject.lectures || [];
     box.innerHTML = lecs.length ? lecs.map((l, i) => `
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
-        <span>📄 ${i+1}. ${l.title}</span>
-        <a class="btn btn-sm" href="${l.url}" target="_blank">فتح الملزمة</a>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
+        <span style="font-weight:600;">📄 ${i+1}. ${l.title}</span>
+        <button class="btn btn-sm" onclick="openLectureReader('${l.url}', '${l.title.replace(/'/g, '')}')">قراءة الملزمة</button>
       </div>
     `).join('') : '<p style="color:var(--muted);">لا توجد ملازم مضافة لهذه المادة حالياً.</p>';
   } else {
@@ -779,7 +865,7 @@ async function loadStaffTab(tab, btn) {
     const subs = subRes.subjects || [];
     box.innerHTML = `
       <h3>🤖 المساعد الذكي لإدخال الدرجات والحضور</h3>
-      <div style="display:flex;gap:10px;margin-bottom:10px;">
+      <div style="display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
         <select id="gw-subject">${subs.map(s => `<option value="${s.name}">${s.name}</option>`).join('') || '<option value="عام">مادة عامة</option>'}</select>
         <select id="gw-semester"><option value="1">الكورس الأول</option><option value="2">الكورس الثاني</option></select>
         <button class="btn" onclick="startGradeWizard()">ابدأ الإدخال</button>
@@ -812,7 +898,7 @@ async function loadStaffTab(tab, btn) {
     const res = await api('getSubjects');
     allSubjects = res.subjects || [];
     box.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
         <h3>📚 إدارة المواد الدراسية</h3>
         <button class="btn" onclick="openAddSubjectModal()">+ إضافة مادة جديدة</button>
       </div>
