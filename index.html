@@ -1,1047 +1,948 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
- <meta id="vp" name="viewport" content="width=1200" />
-  <script>
-    if (screen.width < 1200) {
-      var s = screen.width / 1200;
-      document.getElementById('vp').setAttribute('content', 'width=1200, initial-scale=' + s);
-    }
-  </script>
-  <meta name="theme-color" content="#0b1f4d">
-  <meta name="description" content="متجر كتب رقمي حديث للطلاب والقراء.">
-  <title>متجر الكتب الرقمي</title>
-  <meta name="description" content="متجر الكتب الرقمي - مكتبة ملازم ومحاضرات هندسة البرمجيات والأمن السيبراني | تصميم علي الجبوري" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://aliloay1999-lgtm.github.io/digital-book-store/" />
-  <meta property="og:title" content="متجر الكتب الرقمي | تصميم علي الجبوري" />
-  <meta property="og:description" content="مكتبة الملازم والكتب الرقمية مع قارئ PDF احترافي ومنصة محاضرات هندسة البرمجيات بالترجمة الفورية." />
-  <meta property="og:image" content="https://aliloay1999-lgtm.github.io/digital-book-store/books.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/png" href="books.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة النسور السيبرانية | جامعة النسور الأهلية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Cairo', system-ui, sans-serif; }
-    .site-header { direction: rtl; position: relative; z-index: 50; }
-    .page-glow { pointer-events: none;
-         position: fixed; inset: 0;
-      z-index: 9998;
-      animation: frameGlow 5s ease-in-out infinite;
+    :root {
+      --bg: #050b18;
+      --card: rgba(15, 23, 42, 0.72);
+      --border: rgba(56, 189, 248, 0.28);
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
     }
-    @keyframes frameGlow {
-      0%, 100% {
-        box-shadow: inset 0 0 0 2px rgba(99,179,255,.10),
-                    inset 0 0 30px 4px rgba(99,179,255,.10);
-      }
-      50% {
-        box-shadow: inset 0 0 0 2px rgba(168,130,255,.55),
-                    inset 0 0 40px 8px rgba(120,170,255,.38);
-      }
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background: radial-gradient(circle at top right, #0c1f3d 0%, var(--bg) 55%, #020617 100%);
+      overflow-x: hidden;
+    }
+    .hidden { display: none !important; }
+    .glass {
+      background: var(--card); backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+    }
+    .container { max-width: 1150px; margin: 0 auto; padding: 20px; }
+    h1, h2, h3, h4 { margin: 0 0 10px; }
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #020617; border: none; padding: 10px 18px; border-radius: 12px;
+      font-weight: 700; cursor: pointer; transition: 0.2s; font-size: 14px;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .btn-outline {
+      background: transparent; color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); color: #020617; }
+    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25); background: rgba(2, 6, 23, 0.75);
+      color: var(--text); margin-bottom: 12px; font-size: 14px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; background: rgba(56,189,248,0.15); color: var(--accent);
+    }
+
+    /* Landing Portals */
+    .hero { text-align: center; padding: 40px 15px 25px; }
+    .hero h1 { font-size: 32px; background: linear-gradient(90deg, #38bdf8, #a5b4fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); margin: 5px 0 0; }
+    .portals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 25px; }
+    .portal-card {
+      padding: 28px 20px; text-align: center; cursor: pointer; transition: 0.25s;
+    }
+    .portal-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 0 25px rgba(56,189,248,0.25); }
+    .portal-icon { font-size: 42px; margin-bottom: 10px; }
+
+    /* Topbar */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 20px; margin-bottom: 20px; position: sticky; top: 10px; z-index: 50;
+    }
+    .avatar-btn {
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+      background: rgba(56,189,248,0.1); padding: 5px 12px 5px 6px; border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .avatar-img {
+      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--accent); background: #1e293b;
+    }
+
+    /* News Box */
+    .news-box { padding: 18px; margin-bottom: 22px; border-right: 4px solid var(--accent); }
+    .news-scroll {
+      max-height: 210px; overflow-y: auto; padding-left: 8px;
+      scrollbar-width: thin; scrollbar-color: var(--accent) transparent;
+    }
+    .news-item {
+      background: rgba(2, 6, 23, 0.55); padding: 12px 14px; border-radius: 12px;
+      margin-bottom: 10px; border: 1px solid rgba(56,189,248,0.15);
+    }
+    .news-item p { margin: 6px 0 0; line-height: 1.7; white-space: pre-line; font-size: 14px; color: #e2e8f0; }
+
+    /* Subjects Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+    .subject-card { padding: 20px; cursor: pointer; transition: 0.2s; text-align: center; }
+    .subject-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; z-index: 100; padding: 15px;
+    }
+    .modal { width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; padding: 24px; position: relative; }
+    .close-x {
+      position: absolute; top: 14px; left: 16px; background: rgba(255,255,255,0.08);
+      border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 16px;
+    }
+
+    /* Floating Support Button */
+    .fab-support {
+      position: fixed; bottom: 22px; left: 22px; z-index: 90;
+      display: flex; align-items: center; gap: 8px; padding: 12px 18px;
+      border-radius: 999px; background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #fff; font-weight: 700; border: none; cursor: pointer;
+      box-shadow: 0 8px 25px rgba(14,165,233,0.45);
+    }
+
+    /* Chat UI */
+    .chat-box {
+      height: 280px; overflow-y: auto; background: rgba(2,6,23,0.65);
+      border-radius: 12px; padding: 12px; margin-bottom: 12px; border: 1px solid var(--border);
+    }
+    .msg { padding: 9px 13px; border-radius: 12px; margin-bottom: 8px; max-width: 88%; font-size: 14px; line-height: 1.6; white-space: pre-line; }
+    .msg-ai { background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.25); margin-left: auto; }
+    .msg-user { background: rgba(129,140,248,0.22); margin-right: auto; text-align: right; }
+
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn { background: rgba(15,23,42,0.8); color: var(--muted); border: 1px solid var(--border); padding: 9px 15px; border-radius: 10px; cursor: pointer; font-weight: 700; }
+    .tab-btn.active { background: var(--accent); color: #020617; }
+
+    /* Toast */
+    #toast {
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; border: 1px solid var(--accent); color: #fff;
+      padding: 10px 22px; border-radius: 12px; z-index: 200; font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
     }
   </style>
 </head>
 <body>
-  <div class="page-glow" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <a class="brand" href="#home">
-      <span class="brand-icon">▤</span>
-      <span>متجر <strong>الكتب الرقمي</strong></span>
-    </a>
-    <nav class="main-nav">
-      <a class="active" href="#home">الرئيسية</a>
-      <a href="#books">الملازم</a>
-      <a href="#about">عن المتجر</a>
-      <a href="#team" id="team-link">الفريق</a>
-      <a href="#contact">تواصل معنا</a>
-    </nav>
-    <a class="header-button" href="#books">تصفح المكتبة <span>↖</span></a>
-  </header>
-  <main>
-    <section class="hero-poster" id="home" aria-label="مقدمة عن متجر الكتب الرقمي">
-      <img class="poster-background" src="assets/bookstore-background.png" alt="خلفية مكتبة رقمية زرقاء مع كتاب مفتوح وأربع لوحات للمميزات">
-      <div class="poster-intro">
-        <p class="poster-eyebrow">متجر الكتب الإلكتروني الخاص بك</p>
-        <h1>أهلاً بك في<br><span>متجر الكتب</span></h1>
-        <p>اكتشف الكتب الرقمية للطلاب والمتعلمين ومحبي القراءة.</p>
-        <a class="poster-button" href="#books">تصفح الكتب <span>←</span></a>
-      </div>
-      <div class="poster-feature feature-one">
-        <h2>وصول فوري</h2><p>احصل على كتبك فوراً<br>في أي وقت ومن أي مكان.</p>
-      </div>
-      <div class="poster-feature feature-two">
-        <h2>آمن وموثوق</h2><p>بياناتك محمية<br>لدينا.</p>
-      </div>
-      <div class="poster-feature feature-three">
-        <h2>تشكيلة واسعة</h2><p>آلاف الكتب<br>بين يديك.</p>
-      </div>
-      <div class="poster-feature feature-four">
-        <h2>دعم على مدار الساعة</h2><p>نحن هنا لمساعدتك<br>في أي وقت.</p>
-      </div>
-    </section>
-    <section class="books-section" id="books">
-      <div class="section-heading">
-        <div><p class="eyebrow">هندسة البرمجيات</p><h2>ملازم <span>الهندسة البرمجيات</span></h2></div>
-        <a class="text-link" href="#more">للمزيد اضغط على الرابط <span>←</span></a>
-      </div>
-      <div class="book-grid">
-        <article class="book-card">
-          <div class="cover cover-blue"><span class="cover-mark">01</span><span class="cover-small">برمجيات</span><strong>LECTURE<br>1</strong><span class="cover-line"></span><small>هندسة البرمجيات</small></div>
-          <div class="book-info"><p class="book-category">محاضرة</p><h3>01 برمجيات lecture -1</h3></div>
-        </article>
-        <article class="book-card">
-          <div class="cover cover-purple"><span class="cover-mark">02</span><span class="cover-small">برمجيات</span><strong>LECTURE<br>2</strong><span class="cover-line"></span><small>هندسة البرمجيات</small></div>
-          <div class="book-info"><p class="book-category">محاضرة</p><h3>02 برمجيات lecture -2</h3></div>
-        </article>
-        <article class="book-card">
-          <div class="cover cover-teal"><span class="cover-mark">03</span><span class="cover-small">برمجيات</span><strong>LECTURE<br>3</strong><span class="cover-line"></span><small>هندسة البرمجيات</small></div>
-          <div class="book-info"><p class="book-category">محاضرة</p><h3>03 برمجيات lecture -3</h3></div>
-        </article>
-        <article class="book-card">
-          <div class="cover cover-orange"><span class="cover-mark">04</span><span class="cover-small">مختبر</span><strong>LAB<br>1</strong><span class="cover-line"></span><small>هندسة البرمجيات</small></div>
-          <div class="book-info"><p class="book-category">مختبر</p><h3>04 Lab-1</h3></div>
-        </article>
-        <article class="book-card">
-          <div class="cover cover-blue"><span class="cover-mark">05</span><span class="cover-small">برمجيات</span><strong>LECTURE<br>4</strong><span class="cover-line"></span><small>هندسة البرمجيات</small></div>
-          <div class="book-info"><p class="book-category">محاضرة</p><h3>05 برمجيات lecture -4</h3></div>
-        </article>
-      </div>
+<div id="toast" class="hidden"></div>
 
-      <div class="more-box" id="more">
-        <p class="more-title">للمزيد اضغط على الرابط</p>
-        <a class="more-link" href="https://t.me/+DtKr4Iz8sxplZDYy" target="_blank" rel="noopener">https://t.me/+DtKr4Iz8sxplZDYy</a>
-      </div>
-    </section>
-    <section class="about-strip" id="about">
-      <div class="about-symbol glow-icon">✦</div>
-      <div>
-        <p class="eyebrow">عن متجرنا</p>
-        <h2>طريقة أفضل <span>لمواصلة التعلم.</span></h2>
-        <p>متجر الكتب الرقمي هو فكرة موقع تعليمي بسيط يساعد الطلاب على اكتشاف المواد القرائية المفيدة في مكان واحد.</p>
-      </div>
-      <a class="button button-primary" href="#books">ابدأ الاستكشاف <span class="glow-icon">←</span></a>
-    </section>
-
-    <section class="news-section" id="book-news" dir="rtl">
-      <div class="news-header">
-        <div>
-          <p class="eyebrow">نشرة أخبار كوكل المباشرة</p>
-          <h2>أخبار <span>الكتب والمكتبات</span></h2>
-        </div>
-        <span class="news-live-badge" id="news-date">● تحديث يومي تلقائي</span>
-      </div>
-
-      <div class="news-marquee" aria-label="شريط أخبار الكتب">
-        <div class="news-track" id="news-track">
-          <p class="news-loading">جاري جلب أحدث أخبار الكتب من أخبار كوكل...</p>
-        </div>
-      </div>
-      <section class="cyber-tube-section" id="se-videos" dir="rtl">
-      <div class="ct-container">
-        <div class="ct-header">
-          <div>
-            <p class="eyebrow">منصة الشروحات المرئية</p>
-            <h2>محاضرات <span>هندسة البرمجيات</span></h2>
-          </div>
-          <span class="ct-status-pill">● CYBER STREAM // SE-PLAYLIST</span>
-        </div>
-
-        <div class="ct-layout">
-          <div class="ct-main">
-            <div class="ct-frame">
-              <span class="ct-corner ct-tl"></span>
-              <span class="ct-corner ct-tr"></span>
-              <span class="ct-corner ct-bl"></span>
-              <span class="ct-corner ct-br"></span>
-              <div class="ct-topbar">
-                <span id="ct-lesson-label">المحاضرة الحالية: 1</span>
-                <span class="ct-sub-status" id="ct-sub-status">الترجمة: عربي</span>
-              </div>
-              <div class="ct-player-wrap">
-                <div id="yt-cyber-player"></div>
-              </div>
-            </div>
-
-            <div class="ct-controls">
-              <div class="ct-btn-group">
-                <button type="button" class="ct-btn ct-btn-primary" id="ct-play-btn">▶ تشغيل / إيقاف</button>
-                <button type="button" class="ct-btn" id="ct-prev-btn">⏮ السابق</button>
-                <button type="button" class="ct-btn" id="ct-next-btn">التالي ⏭</button>
-              </div>
-
-              <div class="ct-btn-group">
-                <span class="ct-label">السرعة:</span>
-                <select class="ct-select" id="ct-speed-select">
-                  <option value="0.5">0.5x</option>
-                  <option value="0.75">0.75x</option>
-                  <option value="1" selected>1x عادي</option>
-                  <option value="1.25">1.25x</option>
-                  <option value="1.5">1.5x</option>
-                  <option value="2">2x</option>
-                </select>
-              </div>
-
-              <div class="ct-btn-group">
-                <span class="ct-label">الترجمة:</span>
-                <button type="button" class="ct-btn ct-sub-btn active" data-lang="ar">عربي</button>
-                <button type="button" class="ct-btn ct-sub-btn" data-lang="en">English</button>
-                <button type="button" class="ct-btn ct-sub-btn" data-lang="off">إيقاف</button>
-              </div>
-
-              <a class="ct-btn ct-yt-link" id="ct-yt-link" href="https://youtube.com/playlist?list=PLePWW30iFqTDqvRJOYEZvaj4NZE5rf65x" target="_blank" rel="noopener">مشاهدة في يوتيوب ↗</a>
-            </div>
-            <p class="ct-caption-note">ملاحظة: لتبديل الترجمة الفورية للغات أخرى اضغط على أيقونة الإعدادات (⚙) داخل المشغّل ← الترجمة (Subtitles) ← ترجمة تلقائية.</p>
-            <div class="ai-trans-box" dir="rtl">
-              <div class="ai-trans-head">
-                <div class="ai-trans-title">
-                  <span class="ai-live-dot" id="ai-live-dot"></span>
-                  <span>المترجم الصوتي الفوري (AI)</span>
-                </div>
-                <div class="ai-trans-actions">
-                  <select class="ct-select" id="ai-dir-select">
-                    <option value="ar-en">الفيديو عربي ➔ ترجمة إنكليزي</option>
-                    <option value="en-ar">الفيديو إنكليزي ➔ ترجمة عربي</option>
-                  </select>
-                  <button type="button" class="ct-btn ct-btn-primary" id="ai-start-btn">🎙️ تشغيل الترجمة الفورية</button>
-                  <button type="button" class="ct-btn" id="ai-clear-btn">مسح</button>
-                </div>
-              </div>
-
-              <div class="ai-trans-grid">
-                <div class="ai-panel">
-                  <div class="ai-panel-label" id="ai-src-label">النص المنطوق (عربي)</div>
-                  <div class="ai-panel-text" id="ai-src-text" dir="rtl">اضغط "تشغيل الترجمة الفورية" وشغّل الفيديو بصوت واضح...</div>
-                </div>
-                <div class="ai-panel">
-                  <div class="ai-panel-label" id="ai-dst-label">الترجمة الفورية (English)</div>
-                  <div class="ai-panel-text" id="ai-dst-text" dir="ltr">Live translation will appear here...</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <aside class="ct-playlist">
-            <div class="ct-playlist-head">
-              <h3>قائمة المحاضرات</h3>
-              <span id="ct-total-count">...</span>
-            </div>
-            <div class="ct-playlist-items" id="ct-playlist-items"></div>
-          </aside>
-        </div>
-      </div>
-    </section>
-    </section>
-  </main>
- <footer id="contact">
-    <a class="brand footer-brand" href="#home"><span class="brand-icon glow-icon">▤</span><span>متجر <strong>الكتب الرقمي</strong></span></a>
-    <p>© 2026 متجر الكتب الرقمي. أُنشئ لمختبر هندسة البرمجيات.</p>
-    <a class="back-top" href="#home">العودة للأعلى <span class="glow-icon">↑</span></a>
-  </footer>
-  <div class="team-popup" id="team-popup" role="dialog" aria-label="فريق المشروع">
-    <button class="popup-close" id="team-close" aria-label="إغلاق">✕</button>
-    <h2>فريق <span>العمل</span></h2>
-    <p class="popup-sub">مختبر هندسة البرمجيات العملي</p>
-    <div class="popup-member"><span class="popup-number">01</span><span class="popup-name">علي لؤي حازم الجبوري</span></div>
-    <div class="popup-member"><span class="popup-number">02</span><span class="popup-name">علي صلاح محسن</span></div>
-    <div class="popup-member"><span class="popup-number">03</span><span class="popup-name">مرتضى نبيل نور</span></div>
-    <div class="popup-timer"><i></i></div>
+<!-- ==================== LANDING SCREEN (4 PORTALS) ==================== -->
+<div id="view-landing" class="container">
+  <div class="hero">
+    <span class="badge">جامعة النسور الأهلية • قسم هندسة تقنيات الأمن السيبراني</span>
+    <h1>منصة النسور السيبرانية</h1>
+    <p>البوابة الأكاديمية الرسمية للطلبة، التدريسيين، الدعم الفني، وفريق الصيانة</p>
   </div>
-  <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="قراءة الملزمة">
-    <div class="reader-bar">
-      <button class="reader-btn" id="reader-close" aria-label="إغلاق">✕</button>
-      <div class="reader-title" id="reader-title"></div>
-      <button class="reader-btn" id="zoom-out" aria-label="تصغير">−</button>
-      <button class="reader-btn" id="zoom-in" aria-label="تكبير">+</button>
+
+  <div class="portals-grid">
+    <div class="glass portal-card" onclick="openStudentAuth()">
+      <div class="portal-icon">🎓</div>
+      <h3>بوابة الطلاب</h3>
+      <p style="color:var(--muted);font-size:13px;">المواد، الملازم، أسئلة الدكاترة، الدرجات، والأخبار</p>
     </div>
-    <div class="reader-body" id="reader-body"></div>
+    <div class="glass portal-card" onclick="openStaffAuth('doctor', 'بوابة الدكتور')">
+      <div class="portal-icon">👨‍🏫</div>
+      <h3>بوابة الدكتور</h3>
+      <p style="color:var(--muted);font-size:13px;">إدارة المواد، رفع الملازم، وبنك الأسئلة</p>
+    </div>
+    <div class="glass portal-card" onclick="openStaffAuth('support', 'بوابة الدعم الفني')">
+      <div class="portal-icon">🎧</div>
+      <h3>الدعم الفني</h3>
+      <p style="color:var(--muted);font-size:13px;">متابعة استفسارات وتذاكر الطلبة</p>
+    </div>
+    <div class="glass portal-card" onclick="openStaffAuth('maintenance', 'لوحة فريق الصيانة')">
+      <div class="portal-icon">🛠️</div>
+      <h3>فريق الصيانة</h3>
+      <p style="color:var(--muted);font-size:13px;">التنبيهات، السيرفرات، مساعد الدرجات والأخبار</p>
+    </div>
   </div>
-  <script>
-    (function () {
-      var DURATION = 20000;
-      var link = document.getElementById('team-link');
-      var popup = document.getElementById('team-popup');
-      var closeBtn = document.getElementById('team-close');
-      var timer = null;
+</div>
 
-      function openPopup() {
-        clearTimeout(timer);
-        popup.classList.remove('open');
-        void popup.offsetWidth;
-        popup.classList.add('open');
-        link.setAttribute('aria-expanded', 'true');
-        timer = setTimeout(closePopup, DURATION);
+<!-- ==================== STUDENT PORTAL ==================== -->
+<div id="view-student" class="container hidden">
+  <div class="glass topbar">
+    <div>
+      <strong style="color:var(--accent);font-size:17px;">🛡️ منصة النسور السيبرانية</strong>
+      <div style="font-size:12px;color:var(--muted);">قسم هندسة تقنيات الأمن السيبراني</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="avatar-btn" onclick="openProfileModal()">
+        <img id="top-avatar" class="avatar-img" src="" alt="صورة الطالب" />
+        <div>
+          <div id="top-name" style="font-size:13px;font-weight:700;"></div>
+          <div id="top-id" style="font-size:11px;color:var(--accent);"></div>
+        </div>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="logout()">خروج</button>
+    </div>
+  </div>
+
+  <!-- News Feed -->
+  <div class="glass news-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3>📢 آخر أخبار الدوام والتبليغات</h3>
+      <button class="btn btn-outline btn-sm" onclick="loadNews()">تحديث</button>
+    </div>
+    <div id="news-list" class="news-scroll">جاري تحميل الأخبار...</div>
+  </div>
+
+  <!-- Subjects List -->
+  <div id="student-subjects-section">
+    <h3 style="margin-bottom:14px;">📚 المواد الدراسية</h3>
+    <div id="subjects-grid" class="grid-3"></div>
+  </div>
+
+  <!-- Single Subject Details -->
+  <div id="student-subject-detail" class="hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h2 id="detail-subject-title"></h2>
+      <button class="btn btn-outline" onclick="backToSubjects()">⬅ الرجوع للقائمة</button>
+    </div>
+    <div class="tabs">
+      <button id="tab-lec" class="tab-btn active" onclick="switchSubjectTab('lectures')">📄 الملازم والمحاضرات</button>
+      <button id="tab-q" class="tab-btn" onclick="switchSubjectTab('questions')">❓ الأسئلة ونمط الدكتور</button>
+    </div>
+    <div id="detail-content" class="glass" style="padding:20px;"></div>
+  </div>
+
+  <!-- Floating Support Button -->
+  <button class="fab-support" onclick="openSupportModal()">🤖 الدعم والمجيب الآلي</button>
+</div>
+
+<!-- ==================== MAINTENANCE / SUPPORT / DOCTOR DASHBOARD ==================== -->
+<div id="view-staff" class="container hidden">
+  <div class="glass topbar">
+    <div>
+      <strong id="staff-portal-title" style="color:var(--accent);font-size:18px;"></strong>
+      <div id="staff-user-info" style="font-size:12px;color:var(--muted);"></div>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="logout()">تسجيل الخروج</button>
+  </div>
+
+  <div id="staff-tabs" class="tabs"></div>
+  <div id="staff-content" class="glass" style="padding:22px;"></div>
+</div>
+
+<!-- ==================== MODALS ==================== -->
+<div id="modal-backdrop" class="modal-backdrop hidden">
+  <div class="glass modal">
+    <button class="close-x" onclick="closeModal()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<canvas id="photo-canvas" class="hidden"></canvas>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbz-m1nhlyyqfJ3vghxl_TeUdjtnPz7PptCD7suoqSVg5w57gJ4SSjIft70vMdi0dgAB/exec';
+
+let currentUser = null;
+let currentPageName = 'الرئيسية';
+let allSubjects = [];
+let selectedSubject = null;
+let pendingEmail = '';
+let pendingProvider = 'google';
+let validatedPhotoBase64 = '';
+let gradeWizard = { active: false, students: [], index: 0, step: 0, subject: '', semester: '1', temp: {} };
+
+async function api(action, payload = {}) {
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action, ...payload })
+    });
+    return await res.json();
+  } catch (e) {
+    toast('تعذر الاتصال بالسيرفر، تأكد من الإنترنت.');
+    return { success: false, message: 'خطأ اتصال' };
+  }
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  setTimeout(() => el.classList.add('hidden'), 3500);
+}
+
+function openModal(html) {
+  document.getElementById('modal-body').innerHTML = html;
+  document.getElementById('modal-backdrop').classList.remove('hidden');
+}
+function closeModal() {
+  document.getElementById('modal-backdrop').classList.add('hidden');
+}
+
+function showView(id) {
+  ['view-landing', 'view-student', 'view-staff'].forEach(v => document.getElementById(v).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+/* ==================== STUDENT AUTH & REGISTRATION ==================== */
+function openStudentAuth() {
+  openModal(`
+    <h3>🎓 تسجيل دخول الطلاب</h3>
+    <p style="color:var(--muted);font-size:13px;">اختر نوع حسابك الرسمي (Google أو Apple/iCloud) وسنرسل لك رمز تحقق فوري.</p>
+    <label>نوع الحساب:</label>
+    <select id="auth-provider">
+      <option value="google">حساب Google (Gmail)</option>
+      <option value="apple">حساب Apple / iCloud (آيفون)</option>
+    </select>
+    <label>البريد الإلكتروني الرسمي:</label>
+    <input type="email" id="auth-email" placeholder="example@gmail.com أو example@icloud.com" />
+    <button class="btn" style="width:100%;" onclick="startStudentOTP()">إرسال رمز التحقق</button>
+    <div id="otp-section" class="hidden" style="margin-top:14px;">
+      <label>أدخل رمز التحقق (6 أرقام):</label>
+      <input type="text" id="auth-otp" placeholder="123456" />
+      <button class="btn btn-success" style="width:100%;" onclick="confirmStudentOTP()">تأكيد الدخول</button>
+    </div>
+  `);
+}
+
+async function startStudentOTP() {
+  const email = document.getElementById('auth-email').value.trim();
+  const provider = document.getElementById('auth-provider').value;
+  if (!email) return toast('يرجى إدخال البريد الإلكتروني');
+  pendingEmail = email;
+  pendingProvider = provider;
+  toast('جاري إرسال رمز التحقق...');
+  const res = await api('sendOTP', { email });
+  if (res.success) {
+    toast(res.message);
+    document.getElementById('otp-section').classList.remove('hidden');
+  } else toast(res.message);
+}
+
+async function confirmStudentOTP() {
+  const code = document.getElementById('auth-otp').value.trim();
+  const verify = await api('verifyOTP', { email: pendingEmail, code });
+  if (!verify.success) return toast(verify.message);
+
+  const login = await api('loginStudent', { email: pendingEmail });
+  if (login.success && login.exists) {
+    currentUser = login.user;
+    closeModal();
+    enterStudentPortal();
+  } else {
+    openStudentRegisterForm();
+  }
+}
+
+function openStudentRegisterForm() {
+  validatedPhotoBase64 = '';
+  openModal(`
+    <h3>📝 إكمال بيانات الطالب الجديد</h3>
+    <p style="color:var(--muted);font-size:12px;">يُمنع استخدام الأسماء المزيفة أو الألقاب، والصورة الشخصية بخلفية بيضاء إجبارية.</p>
+    <label>الاسم الثلاثي الحقيقي:</label>
+    <input type="text" id="reg-name" placeholder="مثال: علي لؤي حازم" />
+    <label>المنطقة / السكن:</label>
+    <input type="text" id="reg-area" placeholder="مثال: بغداد / الغزالية" />
+    <label>تاريخ الميلاد:</label>
+    <input type="date" id="reg-dob" />
+    <label>الصورة الشخصية (خلفية بيضاء إجبارية):</label>
+    <input type="file" accept="image/*" onchange="verifyWhiteBgPhoto(this, 'reg-photo-status')" />
+    <div id="reg-photo-status" style="font-size:12px;margin-bottom:10px;"></div>
+    <button class="btn" style="width:100%;" onclick="submitStudentRegistration()">إنشاء الحساب والحصول على ID ثابت</button>
+  `);
+}
+
+function verifyWhiteBgPhoto(input, statusId, onReady) {
+  const file = input.files[0];
+  if (!file) return;
+  const statusEl = document.getElementById(statusId);
+  statusEl.style.color = '#38bdf8';
+  statusEl.textContent = 'جاري فحص الصورة والخلفية البيضاء...';
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.getElementById('photo-canvas');
+      const ctx = canvas.getContext('2d');
+      const w = 240, h = 240;
+      canvas.width = w; canvas.height = h;
+      ctx.drawImage(img, 0, 0, w, h);
+      const data = ctx.getImageData(0, 0, w, h).data;
+
+      // فحص حواف الصورة للتأكد أن الخلفية بيضاء
+      let borderPixels = 0, whiteBorder = 0;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          if (x < 18 || x > w - 18 || y < 18) {
+            const idx = (y * w + x) * 4;
+            const r = data[idx], g = data[idx+1], b = data[idx+2];
+            borderPixels++;
+            if (r > 205 && g > 205 && b > 205) whiteBorder++;
+          }
+        }
       }
-      function closePopup() {
-        clearTimeout(timer);
-        popup.classList.remove('open');
-        link.setAttribute('aria-expanded', 'false');
+      const whiteRatio = whiteBorder / borderPixels;
+      if (whiteRatio < 0.55) {
+        validatedPhotoBase64 = '';
+        statusEl.style.color = '#ef4444';
+        statusEl.textContent = '❌ تم رفض الصورة: يجب أن تكون صورة شخصية بخلفية بيضاء واضحة.';
+        return;
       }
-
-      link.addEventListener('click', function (e) {
-        e.preventDefault();
-        openPopup();
-      });
-      closeBtn.addEventListener('click', closePopup);
-
-      var FILES = [
-        'assets/pdfs/lecture-1.pdf',
-        'assets/pdfs/lecture-2.pdf',
-        'assets/pdfs/lecture-3.pdf',
-        'assets/pdfs/lab-1.pdf',
-        'assets/pdfs/lecture-4.pdf'
-      ];
-      var PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-      var WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-      var reader = document.getElementById('reader');
-      var rBody = document.getElementById('reader-body');
-      var rTitle = document.getElementById('reader-title');
-      var pdfDoc = null, zoom = 1, token = 0, lastFocus = null;
-
-      function loadLib(cb) {
-        if (window.pdfjsLib) return cb(true);
-        var s = document.createElement('script');
-        s.src = PDFJS;
-        s.onload = function () { window.pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER; cb(true); };
-        s.onerror = function () { cb(false); };
-        document.head.appendChild(s);
-      }
-      function status(msg) { rBody.innerHTML = '<p class="reader-status">' + msg + '</p>'; }
-      function iframeFallback(url) {
-        rBody.innerHTML = '<iframe src="' + url + '#toolbar=0&navpanes=0" title="ملزمة"></iframe>';
-      }
-
-      async function renderAll() {
-        var my = ++token;
-        rBody.innerHTML = '';
-        var width = Math.min(rBody.clientWidth - 20, 1000) * zoom;
-        var dpr = window.devicePixelRatio || 1;
-        for (var i = 1; i <= pdfDoc.numPages; i++) {
-          if (my !== token) return;
-          var page = await pdfDoc.getPage(i);
-          var base = page.getViewport({ scale: 1 });
-          var scale = width / base.width;
-          var vp = page.getViewport({ scale: scale * dpr });
-          var c = document.createElement('canvas');
-          c.dir = 'ltr';
-          c.width = vp.width; c.height = vp.height;
-          c.style.width = width + 'px';
-          c.style.height = (vp.height / dpr) + 'px';
-          rBody.appendChild(c);
-          var ctx = c.getContext('2d');
-          ctx.direction = 'ltr';
-          await page.render({ canvasContext: ctx, viewport: vp }).promise;
-        }
-      }
-
-     function openReader(url, title) {
-        lastFocus = document.activeElement;
-        rTitle.textContent = title;
-        reader.classList.add('open');
-        document.body.classList.add('reader-lock');
-        pdfDoc = null; zoom = 1; token++;
-        status('جاري تحميل الملزمة...');
-        loadLib(function (ok) {
-          if (!ok) return iframeFallback(url);
-          window.pdfjsLib.getDocument(url).promise.then(function (doc) {
-            pdfDoc = doc; renderAll();
-          }).catch(function (err) {
-            if (err && err.name === 'MissingPDFException') {
-              status('هذه الملزمة غير متوفرة بعد.');
-            } else {
-              iframeFallback(url);
-            }
-          });
-        });
-      }
-      function closeReader() {
-        token++;
-        reader.classList.remove('open');
-        document.body.classList.remove('reader-lock');
-        rBody.innerHTML = '';
-        pdfDoc = null;
-        if (lastFocus && lastFocus.focus) lastFocus.focus();
-      }
-
-      document.querySelectorAll('.book-grid .book-card').forEach(function (card, i) {
-        if (!FILES[i]) return;
-        card.classList.add('readable');
-        card.setAttribute('role', 'button');
-        card.setAttribute('tabindex', '0');
-        var info = card.querySelector('.book-info');
-        var hint = document.createElement('span');
-        hint.className = 'read-hint';
-        hint.textContent = 'اضغط للقراءة ←';
-        info.appendChild(hint);
-        var name = card.querySelector('h3').textContent;
-        function go() { openReader(FILES[i], name); }
-        card.addEventListener('click', go);
-        card.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
-        });
-      });
-
-      document.getElementById('reader-close').addEventListener('click', closeReader);
-      document.getElementById('zoom-in').addEventListener('click', function () {
-        if (pdfDoc && zoom < 2.5) { zoom += .25; renderAll(); }
-      });
-      document.getElementById('zoom-out').addEventListener('click', function () {
-        if (pdfDoc && zoom > .5) { zoom -= .25; renderAll(); }
-      });
-
-      reader.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-      document.addEventListener('keydown', function (e) {
-        if (!reader.classList.contains('open')) return;
-        if (e.key === 'Escape') closeReader();
-        if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'p' || e.key === 'S' || e.key === 'P')) e.preventDefault();
-      });
-
-      document.querySelectorAll('.glow-icon').forEach(function (icon) {
-        icon.addEventListener('click', function () {
-          icon.classList.remove('lit');
-          void icon.offsetWidth;
-          icon.classList.add('lit');
-        });
-        icon.addEventListener('animationend', function (e) {
-          if (e.animationName === 'iconLight') icon.classList.remove('lit');
-        });
-      });
-      // جلب أخبار الكتب من Google News + حذف القديم تلقائياً كل يوم
-      (function initBookNews() {
-        var track = document.getElementById('news-track');
-        if (!track) return;
-
-        var CACHE_KEY = 'bookstore_google_news_v1';
-        var today = new Date().toISOString().slice(0, 10);
-        var RSS_URL = 'https://news.google.com/rss/search?q=' +
-          encodeURIComponent('كتب OR مكتبات OR "معرض الكتاب" OR القراءة when:7d') +
-          '&hl=ar&gl=IQ&ceid=IQ:ar';
-        var API_URL = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(RSS_URL);
-
-        function escapeHtml(str) {
-          return String(str || '').replace(/[&<>"']/g, function (m) {
-            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
-          });
-        }
-
-        function formatRelativeTime(dateStr) {
-          var diffMs = Date.now() - new Date(dateStr).getTime();
-          if (isNaN(diffMs) || diffMs < 0) return 'حديثاً';
-          var hours = Math.floor(diffMs / 3600000);
-          if (hours < 1) return 'قبل قليل';
-          if (hours < 24) return 'قبل ' + hours + ' ساعة';
-          var days = Math.floor(hours / 24);
-          return days === 1 ? 'قبل يوم واحد' : 'قبل ' + days + ' أيام';
-        }
-
-        function renderNews(items) {
-          if (!items || !items.length) {
-            track.innerHTML = '<p class="news-loading">لا توجد أخبار جديدة حالياً.</p>';
-            return;
-          }
-
-          var cardsHtml = items.slice(0, 10).map(function (item) {
-            var fullTitle = item.title || '';
-            var parts = fullTitle.split(' - ');
-            var source = parts.length > 1 ? parts.pop() : 'أخبار كوكل';
-            var cleanTitle = parts.join(' - ') || fullTitle;
-
-            return (
-              '<a class="news-card" href="' + escapeHtml(item.link) + '" target="_blank" rel="noopener">' +
-                '<div class="news-card-top">' +
-                  '<span class="news-source">' + escapeHtml(source) + '</span>' +
-                  '<span class="news-time">' + formatRelativeTime(item.pubDate) + '</span>' +
-                '</div>' +
-                '<h3 class="news-title">' + escapeHtml(cleanTitle) + '</h3>' +
-                '<div class="news-ai-footer">✦ تم التعديل بواسطة الذكاء الاصطناعي الخاص بالفريق</div>' +
-              '</a>'
-            );
-          }).join('');
-
-          // نكرر البطاقات مرة ثانية حتى الحركة لليمين تكون مستمرة بدون فراغ
-          track.innerHTML = cardsHtml + cardsHtml;
-          track.classList.add('is-moving');
-        }
-
-        // فحص الكاش اليومي: إذا تغير اليوم ينحذف القديم تلقائياً
-        try {
-          var saved = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-          if (saved && saved.date === today && saved.items && saved.items.length) {
-            renderNews(saved.items);
-            return;
-          } else {
-            localStorage.removeItem(CACHE_KEY);
-          }
-        } catch (e) {}
-
-        fetch(API_URL)
-          .then(function (res) { return res.json(); })
-          .then(function (data) {
-            if (data && data.status === 'ok' && data.items && data.items.length) {
-              try {
-                localStorage.setItem(CACHE_KEY, JSON.stringify({ date: today, items: data.items }));
-              } catch (e) {}
-              renderNews(data.items);
-            } else {
-              track.innerHTML = '<p class="news-loading">تعذّر تحميل أخبار كوكل حالياً، حاول تحديث الصفحة.</p>';
-            }
-          })
-          .catch(function () {
-            track.innerHTML = '<p class="news-loading">تأكد من اتصالك بالإنترنت لعرض أخبار كوكل المباشرة.</p>';
-          });
-          document.addEventListener('selectstart', function (e) { e.preventDefault(); });
-      document.addEventListener('copy', function (e) { e.preventDefault(); });
-      document.addEventListener('cut', function (e) { e.preventDefault(); });
-      document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-      document.addEventListener('keydown', function (e) {
-        if ((e.ctrlKey || e.metaKey) && ['c', 'a', 'u', 's', 'p'].includes(e.key.toLowerCase())) {
-          e.preventDefault();
-        }
-      });
-      var isDragging = false, startY = 0, startX = 0, scrollTopStart = 0, scrollLeftStart = 0;
-      rBody.addEventListener('mousedown', function (e) {
-        if (e.button !== 0) return;
-        e.preventDefault();
-        isDragging = true;
-        rBody.classList.add('dragging');
-        startY = e.clientY;
-        startX = e.clientX;
-        scrollTopStart = rBody.scrollTop;
-        scrollLeftStart = rBody.scrollLeft;
-      });
-      window.addEventListener('mouseup', function () {
-        isDragging = false;
-        rBody.classList.remove('dragging');
-      });
-      window.addEventListener('mousemove', function (e) {
-        if (!isDragging) return;
-        e.preventDefault();
-        rBody.scrollTop = scrollTopStart - (e.clientY - startY);
-        rBody.scrollLeft = scrollLeftStart - (e.clientX - startX);
-      });
-
-      var pinchStartDist = 0, pinchStartZoom = 1, pinchScale = 1;
-      rBody.addEventListener('touchstart', function (e) {
-        if (e.touches.length === 2 && pdfDoc) {
-          pinchStartDist = Math.hypot(
-            e.touches[0].clientX - e.touches[1].clientX,
-            e.touches[0].clientY - e.touches[1].clientY
-          );
-          pinchStartZoom = zoom;
-          pinchScale = 1;
-        }
-      }, { passive: true });
-
-      rBody.addEventListener('touchmove', function (e) {
-        if (e.touches.length === 2 && pinchStartDist > 0 && pdfDoc) {
-          e.preventDefault();
-          var dist = Math.hypot(
-            e.touches[0].clientX - e.touches[1].clientX,
-            e.touches[0].clientY - e.touches[1].clientY
-          );
-          var targetZoom = Math.min(2.5, Math.max(0.5, pinchStartZoom * (dist / pinchStartDist)));
-          pinchScale = targetZoom / zoom;
-          rBody.querySelectorAll('canvas').forEach(function (c) {
-            c.style.transformOrigin = 'top center';
-            c.style.transform = 'scale(' + pinchScale + ')';
-          });
-        }
-      }, { passive: false });
-
-      rBody.addEventListener('touchend', function (e) {
-        if (pinchStartDist > 0 && e.touches.length < 2 && pdfDoc) {
-          var newZoom = Math.min(2.5, Math.max(0.5, zoom * pinchScale));
-          pinchStartDist = 0;
-          if (Math.abs(newZoom - zoom) > 0.05) {
-            zoom = newZoom;
-            renderAll();
-          } else {
-            rBody.querySelectorAll('canvas').forEach(function (c) {
-              c.style.transform = '';
-            });
-          }
-        }
-      });
-      })();
-      (function () {
-        var el = document.getElementById('reader-body');
-        if (!el) return;
-        var down = false, sy = 0, sx = 0, st = 0, sl = 0;
-
-        el.addEventListener('dragstart', function (e) { e.preventDefault(); });
-
-        el.addEventListener('mousedown', function (e) {
-          if (e.button !== 0) return;
-          down = true;
-          sy = e.clientY;
-          sx = e.clientX;
-          st = el.scrollTop;
-          sl = el.scrollLeft;
-          el.classList.add('edge-grabbing');
-          e.preventDefault();
-        }, true);
-
-        document.addEventListener('mousemove', function (e) {
-          if (!down) return;
-          if ((e.buttons & 1) === 0) {
-            down = false;
-            el.classList.remove('edge-grabbing');
-            return;
-          }
-          el.scrollTop = st - (e.clientY - sy);
-          el.scrollLeft = sl - (e.clientX - sx);
-        }, true);
-
-        document.addEventListener('mouseup', function () {
-          if (!down) return;
-          down = false;
-          el.classList.remove('edge-grabbing');
-        }, true);
-      })();
-      (function () {
-        var booksSection = document.getElementById('books');
-        if (booksSection) {
-          var cards = Array.from(booksSection.querySelectorAll('.book-card, article'));
-          if (cards.length) {
-            var controls = document.createElement('div');
-            controls.className = 'lib-controls';
-            controls.innerHTML =
-              '<input type="search" class="lib-search" placeholder="ابحث عن ملزمة أو مادة..." />' +
-              '<div class="lib-filters">' +
-                '<button type="button" class="lib-filter-btn active" data-cat="all">الكل</button>' +
-                '<button type="button" class="lib-filter-btn" data-cat="برمجيات">برمجيات</button>' +
-                '<button type="button" class="lib-filter-btn" data-cat="أمن">أمن سيبراني</button>' +
-                '<button type="button" class="lib-filter-btn" data-cat="شبكات">شبكات</button>' +
-              '</div>';
-            var grid = cards[0].parentElement;
-            grid.parentElement.insertBefore(controls, grid);
-
-            var searchInput = controls.querySelector('.lib-search');
-            var filterBtns = controls.querySelectorAll('.lib-filter-btn');
-            var activeCat = 'all';
-
-            function applyFilter() {
-              var q = searchInput.value.trim().toLowerCase();
-              cards.forEach(function (card) {
-                var txt = card.textContent.toLowerCase();
-                var matchQ = !q || txt.indexOf(q) !== -1;
-                var matchCat = activeCat === 'all' || txt.indexOf(activeCat) !== -1;
-                card.style.display = (matchQ && matchCat) ? '' : 'none';
-              });
-            }
-
-            searchInput.addEventListener('input', applyFilter);
-            filterBtns.forEach(function (btn) {
-              btn.addEventListener('click', function () {
-                filterBtns.forEach(function (b) { b.classList.remove('active'); });
-                btn.classList.add('active');
-                activeCat = btn.getAttribute('data-cat');
-                applyFilter();
-              });
-            });
-          }
-        }
-
-        var readerEl = document.getElementById('reader') || document.querySelector('.reader');
-        var bodyEl = document.getElementById('reader-body') || document.querySelector('.reader-body');
-        var titleEl = document.getElementById('reader-title') || document.querySelector('.reader-title');
-        if (!readerEl || !bodyEl) return;
-
-        var modeBar = document.createElement('div');
-        modeBar.className = 'reader-mode-bar';
-        modeBar.innerHTML =
-          '<button type="button" class="reader-mode-btn active" data-mode="normal">عادي</button>' +
-          '<button type="button" class="reader-mode-btn" data-mode="dark">ليلي داكن</button>' +
-          '<button type="button" class="reader-mode-btn" data-mode="sepia">ورقي دافئ</button>';
-        bodyEl.parentElement.insertBefore(modeBar, bodyEl);
-
-        var modeBtns = modeBar.querySelectorAll('.reader-mode-btn');
-        modeBtns.forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            modeBtns.forEach(function (b) { b.classList.remove('active'); });
-            btn.classList.add('active');
-            bodyEl.classList.remove('mode-dark', 'mode-sepia');
-            var m = btn.getAttribute('data-mode');
-            if (m === 'dark') bodyEl.classList.add('mode-dark');
-            if (m === 'sepia') bodyEl.classList.add('mode-sepia');
-          });
-        });
-
-       var hudBar = document.createElement('div');
-        hudBar.className = 'cyber-badge-bar';
-        hudBar.innerHTML =
-          '<div class="cyber-hud-btn" aria-hidden="true">' +
-            '<div class="hud-scanline"></div>' +
-            '<span class="hud-dot"></span>' +
-            '<span class="hud-title">تصميم علي الجبوري</span>' +
-          '</div>';
-        bodyEl.parentElement.insertBefore(hudBar, bodyEl);
-
-        var toast = document.createElement('div');
-        toast.className = 'resume-toast';
-        document.body.appendChild(toast);
-
-        function showToast(msg) {
-          toast.textContent = msg;
-          toast.classList.add('show');
-          setTimeout(function () { toast.classList.remove('show'); }, 2600);
-        }
-
-        function getKey() {
-          return 'pdf_pos_' + (titleEl ? titleEl.textContent.trim() : 'default');
-        }
-
-        var saveTimer = null;
-        bodyEl.addEventListener('scroll', function () {
-          if (!readerEl.classList.contains('open')) return;
-          clearTimeout(saveTimer);
-          saveTimer = setTimeout(function () {
-            if (bodyEl.scrollTop > 40) {
-              try { localStorage.setItem(getKey(), String(bodyEl.scrollTop)); } catch (e) {}
-            }
-          }, 300);
-        });
-
-        var restoredKey = '';
-        var obs = new MutationObserver(function () {
-          if (!readerEl.classList.contains('open')) {
-            restoredKey = '';
-            return;
-          }
-          if (bodyEl.querySelector('canvas')) {
-            var k = getKey();
-            if (restoredKey === k) return;
-            restoredKey = k;
-            try {
-              var savedPos = parseInt(localStorage.getItem(k) || '0', 10);
-              if (savedPos > 40) {
-                setTimeout(function () {
-                  bodyEl.scrollTop = savedPos;
-                  showToast('✦ تم متابعة القراءة من حيث توقفت');
-                }, 250);
-              }
-            } catch (e) {}
-          }
-        });
-        obs.observe(bodyEl, { childList: true });
-        obs.observe(readerEl, { attributes: true, attributeFilter: ['class'] });
-      })();
-      (function () {
-        var readerEl = document.getElementById('reader') || document.querySelector('.reader');
-        var bodyEl = document.getElementById('reader-body') || document.querySelector('.reader-body');
-        if (readerEl && bodyEl) {
-          var progWrap = document.createElement('div');
-          progWrap.className = 'pdf-progress-wrap';
-          progWrap.innerHTML =
-            '<div class="pdf-progress-info">' +
-              '<span id="pdf-page-counter">صفحة 1 من 1</span>' +
-              '<span id="pdf-percent-label">0%</span>' +
-            '</div>' +
-            '<div class="pdf-progress-track"><div class="pdf-progress-fill" id="pdf-progress-fill"></div></div>';
-          bodyEl.parentElement.insertBefore(progWrap, bodyEl);
-
-          var pageCounter = document.getElementById('pdf-page-counter');
-          var percentLabel = document.getElementById('pdf-percent-label');
-          var progressFill = document.getElementById('pdf-progress-fill');
-
-          function updatePdfProgress() {
-            var canvases = bodyEl.querySelectorAll('canvas');
-            var total = canvases.length || 1;
-            var maxScroll = Math.max(1, bodyEl.scrollHeight - bodyEl.clientHeight);
-            var pct = Math.min(100, Math.max(0, Math.round((bodyEl.scrollTop / maxScroll) * 100)));
-            var current = 1;
-            var bodyTop = bodyEl.getBoundingClientRect().top + 90;
-            for (var i = 0; i < canvases.length; i++) {
-              if (canvases[i].getBoundingClientRect().top <= bodyTop) {
-                current = i + 1;
-              }
-            }
-            pageCounter.textContent = 'صفحة ' + current + ' من ' + total;
-            percentLabel.textContent = pct + '%';
-            progressFill.style.width = pct + '%';
-          }
-
-          bodyEl.addEventListener('scroll', updatePdfProgress);
-          var pObs = new MutationObserver(function () { setTimeout(updatePdfProgress, 150); });
-          pObs.observe(bodyEl, { childList: true });
-        }
-
-        var playerContainer = document.getElementById('yt-cyber-player');
-        if (!playerContainer) return;
-
-        var PLAYLIST_ID = 'PLePWW30iFqTDqvRJOYEZvaj4NZE5rf65x';
-        var ytPlayer = null;
-        var listBuilt = false;
-        var playBtn = document.getElementById('ct-play-btn');
-        var prevBtn = document.getElementById('ct-prev-btn');
-        var nextBtn = document.getElementById('ct-next-btn');
-        var speedSel = document.getElementById('ct-speed-select');
-        var subBtns = document.querySelectorAll('.ct-sub-btn');
-        var ytLink = document.getElementById('ct-yt-link');
-        var lessonLabel = document.getElementById('ct-lesson-label');
-        var subStatus = document.getElementById('ct-sub-status');
-        var listBox = document.getElementById('ct-playlist-items');
-        var totalCount = document.getElementById('ct-total-count');
-
-        function buildPlaylistUI() {
-          if (listBuilt || !ytPlayer || !ytPlayer.getPlaylist) return;
-          var ids = ytPlayer.getPlaylist();
-          if (!ids || !ids.length) return;
-          listBuilt = true;
-          totalCount.textContent = ids.length + ' محاضرة';
-          listBox.innerHTML = ids.map(function (id, idx) {
-            return (
-              '<button type="button" class="ct-item' + (idx === 0 ? ' active' : '') + '" data-idx="' + idx + '">' +
-                '<img src="https://i.ytimg.com/vi/' + id + '/mqdefault.jpg" alt="محاضرة ' + (idx + 1) + '" />' +
-                '<div class="ct-item-info">' +
-                  '<span>المحاضرة رقم ' + (idx + 1) + '</span>' +
-                  '<span class="ct-item-sub">هندسة البرمجيات</span>' +
-                '</div>' +
-              '</button>'
-            );
-          }).join('');
-
-          listBox.querySelectorAll('.ct-item').forEach(function (item) {
-            item.addEventListener('click', function () {
-              var i = parseInt(item.getAttribute('data-idx'), 10);
-              if (ytPlayer && ytPlayer.playVideoAt) ytPlayer.playVideoAt(i);
-            });
-          });
-        }
-
-        function syncActiveVideo() {
-          if (!ytPlayer || !ytPlayer.getPlaylistIndex) return;
-          var idx = ytPlayer.getPlaylistIndex();
-          if (idx >= 0) {
-            lessonLabel.textContent = 'المحاضرة الحالية: ' + (idx + 1);
-            listBox.querySelectorAll('.ct-item').forEach(function (el, i) {
-              el.classList.toggle('active', i === idx);
-            });
-          }
-          if (ytPlayer.getVideoUrl) {
-            var u = ytPlayer.getVideoUrl();
-            if (u) ytLink.href = u;
-          }
-        }
-
-        function setSubtitleLang(lang) {
-          if (!ytPlayer) return;
-          try {
-            ytPlayer.loadModule('captions');
-            if (lang === 'off') {
-              ytPlayer.setOption('captions', 'track', {});
-              subStatus.textContent = 'الترجمة: متوقفة';
-            } else {
-              ytPlayer.setOption('captions', 'track', { languageCode: lang });
-              subStatus.textContent = lang === 'ar' ? 'الترجمة: عربي' : 'الترجمة: English';
-            }
-          } catch (e) {}
-        }
-
-        window.onYouTubeIframeAPIReady = function () {
-          ytPlayer = new YT.Player('yt-cyber-player', {
-            playerVars: {
-              listType: 'playlist',
-              list: PLAYLIST_ID,
-              rel: 0,
-              modestbranding: 1,
-              cc_load_policy: 1,
-              cc_lang_pref: 'ar',
-              hl: 'ar'
-            },
-            events: {
-              onReady: function () {
-                buildPlaylistUI();
-                syncActiveVideo();
-              },
-              onStateChange: function (e) {
-                buildPlaylistUI();
-                syncActiveVideo();
-                if (e.data === YT.PlayerState.PLAYING) {
-                  playBtn.textContent = '⏸ إيقاف مؤقت';
-                } else {
-                  playBtn.textContent = '▶ تشغيل';
-                }
-              }
-            }
-          });
-        };
-
-        playBtn.addEventListener('click', function () {
-          if (!ytPlayer || !ytPlayer.getPlayerState) return;
-          if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
-            ytPlayer.pauseVideo();
-          } else {
-            ytPlayer.playVideo();
-          }
-        });
-
-        prevBtn.addEventListener('click', function () {
-          if (ytPlayer && ytPlayer.previousVideo) ytPlayer.previousVideo();
-        });
-
-        nextBtn.addEventListener('click', function () {
-          if (ytPlayer && ytPlayer.nextVideo) ytPlayer.nextVideo();
-        });
-
-        speedSel.addEventListener('change', function () {
-          if (ytPlayer && ytPlayer.setPlaybackRate) {
-            ytPlayer.setPlaybackRate(parseFloat(speedSel.value));
-          }
-        });
-
-        subBtns.forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            subBtns.forEach(function (b) { b.classList.remove('active'); });
-            btn.classList.add('active');
-            setSubtitleLang(btn.getAttribute('data-lang'));
-          });
-        });
-
-        var tag = document.createElement('script');
-        tag.src = 'https://www.youtube.com/iframe_api';
-        document.head.appendChild(tag);
-      })();
-      (function () {
-        var startBtn = document.getElementById('ai-start-btn');
-        var clearBtn = document.getElementById('ai-clear-btn');
-        var dirSelect = document.getElementById('ai-dir-select');
-        var srcLabel = document.getElementById('ai-src-label');
-        var dstLabel = document.getElementById('ai-dst-label');
-        var srcText = document.getElementById('ai-src-text');
-        var dstText = document.getElementById('ai-dst-text');
-        var liveDot = document.getElementById('ai-live-dot');
-        if (!startBtn) return;
-
-        var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-        var recognition = null;
-        var isRunning = false;
-        var finalSrc = '';
-        var finalDst = '';
-
-        function getLangs() {
-          if (dirSelect.value === 'en-ar') {
-            return { rec: 'en-US', sl: 'en', tl: 'ar', srcDir: 'ltr', dstDir: 'rtl', sLab: 'النص المنطوق (English)', dLab: 'الترجمة الفورية (عربي)' };
-          }
-          return { rec: 'ar-IQ', sl: 'ar', tl: 'en', srcDir: 'rtl', dstDir: 'ltr', sLab: 'النص المنطوق (عربي)', dLab: 'الترجمة الفورية (English)' };
-        }
-
-        function updateLabels() {
-          var l = getLangs();
-          srcLabel.textContent = l.sLab;
-          dstLabel.textContent = l.dLab;
-          srcText.setAttribute('dir', l.srcDir);
-          dstText.setAttribute('dir', l.dstDir);
-        }
-
-        function translateChunk(text, sl, tl) {
-          var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=' + sl + '&tl=' + tl + '&dt=t&q=' + encodeURIComponent(text);
-          fetch(url)
-            .then(function (r) { return r.json(); })
-            .then(function (data) {
-              if (data && data[0]) {
-                var out = data[0].map(function (item) { return item[0]; }).join('');
-                finalDst += (finalDst ? '\n' : '') + out;
-                dstText.textContent = finalDst;
-                dstText.scrollTop = dstText.scrollHeight;
-              }
-            })
-            .catch(function () {});
-        }
-
-        function startListening() {
-          if (!SpeechRec) {
-            srcText.textContent = 'متصفحك لا يدعم التعرّف الصوتي المباشر، استخدم Edge أو Chrome.';
-            return;
-          }
-          var l = getLangs();
-          updateLabels();
-          recognition = new SpeechRec();
-          recognition.lang = l.rec;
-          recognition.continuous = true;
-          recognition.interimResults = true;
-
-          recognition.onstart = function () {
-            isRunning = true;
-            liveDot.classList.add('active');
-            startBtn.textContent = '⏹ إيقاف الترجمة';
-            if (!finalSrc) {
-              srcText.textContent = 'جاري الاستماع للصوت...';
-              dstText.textContent = '...';
-            }
-          };
-
-          recognition.onresult = function (e) {
-            var interim = '';
-            for (var i = e.resultIndex; i < e.results.length; i++) {
-              var transcript = e.results[i][0].transcript.trim();
-              if (e.results[i].isFinal && transcript) {
-                finalSrc += (finalSrc ? '\n' : '') + transcript;
-                translateChunk(transcript, l.sl, l.tl);
-              } else {
-                interim += transcript + ' ';
-              }
-            }
-            srcText.textContent = finalSrc + (interim ? '\n' + interim : '');
-            srcText.scrollTop = srcText.scrollHeight;
-          };
-
-          recognition.onend = function () {
-            if (isRunning) {
-              try { recognition.start(); } catch (err) {}
-            } else {
-              liveDot.classList.remove('active');
-              startBtn.textContent = '🎙️ تشغيل الترجمة الفورية';
-            }
-          };
-
-          recognition.onerror = function (e) {
-            if (e.error === 'not-allowed') {
-              isRunning = false;
-              liveDot.classList.remove('active');
-              startBtn.textContent = '🎙️ تشغيل الترجمة الفورية';
-              srcText.textContent = 'يرجى السماح بصلاحية المايكروفون في المتصفح لتشغيل الترجمة الفورية.';
-            }
-          };
-
-          recognition.start();
-        }
-
-        function stopListening() {
-          isRunning = false;
-          if (recognition) {
-            try { recognition.stop(); } catch (e) {}
-          }
-          liveDot.classList.remove('active');
-          startBtn.textContent = '🎙️ تشغيل الترجمة الفورية';
-        }
-
-        startBtn.addEventListener('click', function () {
-          if (isRunning) stopListening();
-          else startListening();
-        });
-
-        dirSelect.addEventListener('change', function () {
-          updateLabels();
-          if (isRunning) {
-            stopListening();
-            setTimeout(startListening, 250);
-          }
-        });
-
-        clearBtn.addEventListener('click', function () {
-          finalSrc = '';
-          finalDst = '';
-          srcText.textContent = '';
-          dstText.textContent = '';
-        });
-
-        updateLabels();
-      })();
-    })();
-  </script>
+      validatedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.8);
+      statusEl.style.color = '#22c55e';
+      statusEl.textContent = '✅ تم قبول الصورة الشخصية بخلفية بيضاء.';
+      if (onReady) onReady(validatedPhotoBase64);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function submitStudentRegistration() {
+  const fullName = document.getElementById('reg-name').value.trim();
+  const area = document.getElementById('reg-area').value.trim();
+  const dob = document.getElementById('reg-dob').value;
+  if (!validatedPhotoBase64) return toast('يرجى رفع صورة شخصية مقبولة بخلفية بيضاء أولاً');
+  toast('جاري إنشاء حسابك وتوليد الـ ID الثابت...');
+  const res = await api('registerStudent', {
+    email: pendingEmail, provider: pendingProvider, fullName, area, dob, photoBase64: validatedPhotoBase64
+  });
+  if (res.success) {
+    currentUser = res.user;
+    closeModal();
+    toast('تم التسجيل! رقمك الثابت: ' + currentUser.id);
+    enterStudentPortal();
+  } else toast(res.message);
+}
+
+/* ==================== STUDENT PORTAL ==================== */
+async function enterStudentPortal() {
+  showView('view-student');
+  currentPageName = 'المواد الدراسية';
+  document.getElementById('top-name').textContent = currentUser.fullName;
+  document.getElementById('top-id').textContent = 'ID: ' + currentUser.id;
+  document.getElementById('top-avatar').src = currentUser.photoUrl || 'https://via.placeholder.com/100';
+  loadNews();
+  loadSubjects();
+}
+
+async function loadNews() {
+  const res = await api('getNews');
+  const box = document.getElementById('news-list');
+  if (!res.success || !res.news.length) {
+    box.innerHTML = '<p style="color:var(--muted);">لا توجد أخبار حالياً.</p>';
+    return;
+  }
+  box.innerHTML = res.news.map(n => `
+    <div class="news-item">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--accent);">
+        <strong>${n.title}</strong>
+        <span>${new Date(n.createdAt).toLocaleDateString('ar-IQ')}</span>
+      </div>
+      <p>${n.content}</p>
+    </div>
+  `).join('');
+}
+
+async function loadSubjects() {
+  const res = await api('getSubjects');
+  const grid = document.getElementById('subjects-grid');
+  if (!res.success || !res.subjects.length) {
+    grid.innerHTML = '<div class="glass" style="padding:20px;grid-column:1/-1;text-align:center;color:var(--muted);">لم تتم إضافة المواد الدراسية بعد. يمكن للدكتور إضافتها من بوابة الدكتور.</div>';
+    return;
+  }
+  allSubjects = res.subjects;
+  grid.innerHTML = allSubjects.map(s => `
+    <div class="glass subject-card" onclick="openSubject('${s.id}')">
+      <div style="font-size:38px;margin-bottom:8px;">${s.icon || '📘'}</div>
+      <h3>${s.name}</h3>
+      <span class="badge">${(s.lectures||[]).length} ملازم • ${(s.questions||[]).length} أسئلة</span>
+    </div>
+  `).join('');
+}
+
+function openSubject(id) {
+  selectedSubject = allSubjects.find(s => s.id === id);
+  if (!selectedSubject) return;
+  currentPageName = 'مادة: ' + selectedSubject.name;
+  document.getElementById('student-subjects-section').classList.add('hidden');
+  document.getElementById('student-subject-detail').classList.remove('hidden');
+  document.getElementById('detail-subject-title').textContent = (selectedSubject.icon || '📘') + ' ' + selectedSubject.name;
+  switchSubjectTab('lectures');
+}
+
+function backToSubjects() {
+  currentPageName = 'المواد الدراسية';
+  document.getElementById('student-subject-detail').classList.add('hidden');
+  document.getElementById('student-subjects-section').classList.remove('hidden');
+}
+
+function switchSubjectTab(tab) {
+  document.getElementById('tab-lec').classList.toggle('active', tab === 'lectures');
+  document.getElementById('tab-q').classList.toggle('active', tab === 'questions');
+  const box = document.getElementById('detail-content');
+  if (tab === 'lectures') {
+    const lecs = selectedSubject.lectures || [];
+    box.innerHTML = lecs.length ? lecs.map((l, i) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
+        <span>📄 ${i+1}. ${l.title}</span>
+        <a class="btn btn-sm" href="${l.url}" target="_blank">فتح الملزمة</a>
+      </div>
+    `).join('') : '<p style="color:var(--muted);">لا توجد ملازم مضافة لهذه المادة حالياً.</p>';
+  } else {
+    const qs = selectedSubject.questions || [];
+    box.innerHTML = qs.length ? qs.map((q, i) => `
+      <div class="news-item">
+        <strong>نموذج ${i+1}: ${q.title}</strong>
+        <p>${q.body}</p>
+      </div>
+    `).join('') : '<p style="color:var(--muted);">لا توجد نماذج أسئلة مضافة حالياً.</p>';
+  }
+}
+
+/* ==================== PROFILE & GRADES MODAL ==================== */
+async function openProfileModal() {
+  currentPageName = 'البروفايل والدرجات';
+  const gRes = await api('getStudentGrades', { studentId: currentUser.id });
+  const grades = gRes.grades || [];
+  const subjectsNames = [...new Set([...allSubjects.map(s => s.name), ...grades.map(g => g.subjectName)])];
+
+  openModal(`
+    <div style="text-align:center;margin-bottom:15px;">
+      <img id="modal-avatar" src="${currentUser.photoUrl || ''}" class="avatar-img" style="width:86px;height:86px;" />
+      <div style="margin-top:8px;">
+        <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+          📷 تغيير الصورة (خلفية بيضاء)
+          <input type="file" accept="image/*" class="hidden" onchange="changeProfilePhoto(this)" />
+        </label>
+        <div id="change-photo-status" style="font-size:12px;margin-top:6px;"></div>
+      </div>
+      <div class="badge" style="margin-top:8px;">ID ثابت: ${currentUser.id}</div>
+    </div>
+
+    <label>الاسم الثلاثي ${currentUser.nameChanged >= 1 ? '(مغلق - تم التعديل مسبقاً)' : '(متاح تعديل مرة واحدة فقط)'}:</label>
+    <input type="text" id="prof-name" value="${currentUser.fullName}" ${currentUser.nameChanged >= 1 ? 'disabled' : ''} />
+
+    <label>تاريخ الميلاد ${currentUser.dobChanged >= 1 ? '(مغلق - تم التعديل مسبقاً)' : '(متاح تعديل مرة واحدة فقط)'}:</label>
+    <input type="date" id="prof-dob" value="${currentUser.dob}" ${currentUser.dobChanged >= 1 ? 'disabled' : ''} />
+
+    <label>المنطقة:</label>
+    <input type="text" id="prof-area" value="${currentUser.area}" />
+
+    <button class="btn" style="width:100%;margin-bottom:18px;" onclick="saveProfileChanges()">حفظ التعديلات</button>
+
+    <hr style="border-color:rgba(255,255,255,0.1);margin:15px 0;">
+    <h4>📊 درجاتي وحضوري</h4>
+    <div style="display:flex;gap:8px;margin-bottom:10px;">
+      <select id="grade-sub-select" onchange="renderSelectedGrade()">
+        ${subjectsNames.length ? subjectsNames.map(n => `<option value="${n}">${n}</option>`).join('') : '<option value="">لا توجد مواد</option>'}
+      </select>
+      <select id="grade-sem-select" onchange="renderSelectedGrade()">
+        <option value="1">الكورس الأول</option>
+        <option value="2">الكورس الثاني</option>
+      </select>
+    </div>
+    <div id="grade-card-display" class="news-item"></div>
+  `);
+  window._myGrades = grades;
+  renderSelectedGrade();
+}
+
+function renderSelectedGrade() {
+  const sub = document.getElementById('grade-sub-select').value;
+  const sem = document.getElementById('grade-sem-select').value;
+  const g = (window._myGrades || []).find(x => x.subjectName === sub && String(x.semester) === String(sem));
+  const box = document.getElementById('grade-card-display');
+  if (!g) {
+    box.innerHTML = '<p style="color:var(--muted);margin:0;">لم يتم إدخال درجات هذه المادة لهذا الكورس بعد.</p>';
+    return;
+  }
+  box.innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+      <div><small style="color:var(--muted)">الكوز</small><h3>${g.quiz || '-'}</h3></div>
+      <div><small style="color:var(--muted)">المد</small><h3>${g.mid || '-'}</h3></div>
+      <div><small style="color:var(--muted)">الفاينل</small><h3>${g.final || '-'}</h3></div>
+    </div>
+    <div style="display:flex;justify-content:space-around;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.1);">
+      <span style="color:var(--success)">✅ الحضور: ${g.attendance || 0}</span>
+      <span style="color:var(--danger)">❌ الغيابات: ${g.absences || 0}</span>
+    </div>
+  `;
+}
+
+function changeProfilePhoto(input) {
+  verifyWhiteBgPhoto(input, 'change-photo-status', async (b64) => {
+    toast('جاري رفع الصورة...');
+    const res = await api('uploadPhoto', { studentId: currentUser.id, photoBase64: b64 });
+    if (res.success) {
+      currentUser.photoUrl = res.photoUrl;
+      document.getElementById('modal-avatar').src = res.photoUrl;
+      document.getElementById('top-avatar').src = res.photoUrl;
+      toast('تم تحديث الصورة بنجاح');
+    } else toast(res.message);
+  });
+}
+
+async function saveProfileChanges() {
+  const fullName = document.getElementById('prof-name').value.trim();
+  const dob = document.getElementById('prof-dob').value;
+  const area = document.getElementById('prof-area').value.trim();
+  const res = await api('updateProfile', { studentId: currentUser.id, fullName, dob, area });
+  if (res.success) {
+    currentUser = res.user;
+    document.getElementById('top-name').textContent = currentUser.fullName;
+    toast('تم حفظ التعديلات بنجاح');
+    openProfileModal();
+  } else toast(res.message);
+}
+
+/* ==================== FLOATING AI SUPPORT & TICKETS ==================== */
+async function openSupportModal() {
+  const notesRes = await api('getStudentNotifications', { studentId: currentUser.id });
+  const notesHtml = (notesRes.notifications || []).map(n => `
+    <div class="msg msg-ai" style="border-color:var(--success);">✅ ${n.reply}</div>
+  `).join('');
+
+  openModal(`
+    <h3>🤖 المجيب الآلي والدعم الفوري</h3>
+    <div id="ai-chat-box" class="chat-box">
+      <div class="msg msg-ai">أهلاً يا ${currentUser.fullName}، كيف أقدر أساعدك اليوم؟</div>
+      ${notesHtml}
+    </div>
+    <div style="display:flex;gap:8px;">
+      <input type="text" id="ai-input" placeholder="اكتب مشكلتك أو استفسارك..." style="margin:0;" />
+      <button class="btn" onclick="sendToAI()">إرسال</button>
+    </div>
+    <div id="escalate-area" class="hidden" style="margin-top:10px;">
+      <button class="btn btn-danger" style="width:100%;" onclick="escalateToMaintenance()">🚨 إرسال تنبيه عاجل لفريق الصيانة</button>
+    </div>
+  `);
+}
+
+let lastStudentProblem = '';
+async function sendToAI() {
+  const inp = document.getElementById('ai-input');
+  const text = inp.value.trim();
+  if (!text) return;
+  lastStudentProblem = text;
+  inp.value = '';
+  const box = document.getElementById('ai-chat-box');
+  box.innerHTML += `<div class="msg msg-user">${text}</div>`;
+  box.scrollTop = box.scrollHeight;
+
+  const res = await api('askAI', { message: text });
+  box.innerHTML += `<div class="msg msg-ai">${res.reply || 'حدث خطأ.'}</div>`;
+  box.scrollTop = box.scrollHeight;
+  if (res.escalate) document.getElementById('escalate-area').classList.remove('hidden');
+}
+
+async function escalateToMaintenance() {
+  const res = await api('createTicket', {
+    studentId: currentUser.id, studentName: currentUser.fullName,
+    page: currentPageName, message: lastStudentProblem
+  });
+  if (res.success) {
+    document.getElementById('escalate-area').classList.add('hidden');
+    document.getElementById('ai-chat-box').innerHTML += `<div class="msg msg-ai">✅ ${res.message}</div>`;
+    toast('تم إرسال التنبيه لفريق الصيانة');
+  }
+}
+
+/* ==================== STAFF AUTH & DASHBOARDS ==================== */
+function openStaffAuth(role, title) {
+  openModal(`
+    <h3>🔐 ${title}</h3>
+    <label>الاسم أو المعرّف:</label>
+    <input type="text" id="staff-user" placeholder="مثال: ADM-001 أو DOC-001 أو SUP-001" />
+    <label>الرمز السري:</label>
+    <input type="password" id="staff-pass" placeholder="••••••••" />
+    <button class="btn" style="width:100%;" onclick="submitStaffLogin('${role}', '${title}')">دخول</button>
+  `);
+}
+
+async function submitStaffLogin(role, title) {
+  const username = document.getElementById('staff-user').value.trim();
+  const password = document.getElementById('staff-pass').value.trim();
+  const res = await api('loginStaff', { role, username, password });
+  if (!res.success) return toast(res.message);
+  currentUser = res.user;
+  closeModal();
+  enterStaffPortal(title);
+}
+
+function enterStaffPortal(title) {
+  showView('view-staff');
+  document.getElementById('staff-portal-title').textContent = title;
+  document.getElementById('staff-user-info').textContent = currentUser.fullName + ' (' + currentUser.id + ')';
+  const tabsEl = document.getElementById('staff-tabs');
+
+  if (currentUser.role === 'maintenance') {
+    tabsEl.innerHTML = `
+      <button class="tab-btn active" onclick="loadStaffTab('tickets', this)">🔔 تنبيهات الطلاب</button>
+      <button class="tab-btn" onclick="loadStaffTab('servers', this)">🌐 السيرفرات والآيبيات</button>
+      <button class="tab-btn" onclick="loadStaffTab('grades_ai', this)">🤖 مساعد الدرجات الذكي</button>
+      <button class="tab-btn" onclick="loadStaffTab('news_ai', this)">📢 نشر أخبار بالذكاء الاصطناعي</button>
+    `;
+    loadStaffTab('tickets');
+  } else if (currentUser.role === 'doctor') {
+    tabsEl.innerHTML = `
+      <button class="tab-btn active" onclick="loadStaffTab('subjects_mgr', this)">📚 إدارة المواد والملازم والأسئلة</button>
+      <button class="tab-btn" onclick="loadStaffTab('news_ai', this)">📢 إرسال تبليغ للطلاب</button>
+    `;
+    loadStaffTab('subjects_mgr');
+  } else {
+    tabsEl.innerHTML = `<button class="tab-btn active" onclick="loadStaffTab('tickets', this)">🎧 تذاكر الدعم</button>`;
+    loadStaffTab('tickets');
+  }
+}
+
+async function loadStaffTab(tab, btn) {
+  if (btn) {
+    document.querySelectorAll('#staff-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const box = document.getElementById('staff-content');
+  box.innerHTML = 'جاري التحميل...';
+
+  if (tab === 'tickets') {
+    const res = await api('getTickets');
+    const list = res.tickets || [];
+    box.innerHTML = list.length ? list.map(t => `
+      <div class="news-item" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <strong>${t.studentName}</strong> <span class="badge">${t.studentId}</span> <span class="badge">${t.page}</span>
+          <p>${t.message}</p>
+          <small style="color:${t.status === 'تم الحل' ? 'var(--success)' : '#f59e0b'}">الحالة: ${t.status}</small>
+        </div>
+        ${t.status !== 'تم الحل' ? `<button class="btn btn-success" onclick="resolveTicketBtn('${t.ticketId}')">✓ تم الحل</button>` : '✅'}
+      </div>
+    `).join('') : '<p style="color:var(--muted);">لا توجد تنبيهات حالياً.</p>';
+  }
+
+  else if (tab === 'servers') {
+    const res = await api('getServers');
+    const list = res.servers || [];
+    box.innerHTML = list.map(s => `
+      <div class="news-item">
+        <h4 style="color:var(--accent);">${s.name}</h4>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;">
+          <input id="srv-url-${s.id}" value="${s.url}" placeholder="الرابط أو الآيبي (https://...)" />
+          <input id="srv-port-${s.id}" value="${s.port}" placeholder="البورت" />
+          <select id="srv-status-${s.id}">
+            <option value="active" ${s.status==='active'?'selected':''}>فعّال</option>
+            <option value="standby" ${s.status==='standby'?'selected':''}>احتياطي</option>
+          </select>
+        </div>
+        <input id="srv-key-${s.id}" value="${s.apiKey}" placeholder="API Key (اختياري)" />
+        <button class="btn btn-success btn-sm" onclick="saveServer('${s.id}', '${s.name}')">تم (تحديث وتشغيل)</button>
+      </div>
+    `).join('');
+  }
+
+  else if (tab === 'grades_ai') {
+    const [sRes, subRes] = await Promise.all([api('getAllStudents'), api('getSubjects')]);
+    gradeWizard.students = sRes.students || [];
+    const subs = subRes.subjects || [];
+    box.innerHTML = `
+      <h3>🤖 المساعد الذكي لإدخال الدرجات والحضور</h3>
+      <div style="display:flex;gap:10px;margin-bottom:10px;">
+        <select id="gw-subject">${subs.map(s => `<option value="${s.name}">${s.name}</option>`).join('') || '<option value="عام">مادة عامة</option>'}</select>
+        <select id="gw-semester"><option value="1">الكورس الأول</option><option value="2">الكورس الثاني</option></select>
+        <button class="btn" onclick="startGradeWizard()">ابدأ الإدخال</button>
+      </div>
+      <div id="gw-chat" class="chat-box">
+        <div class="msg msg-ai">اختر المادة والكورس واضغط «ابدأ الإدخال» وسأمشي معك طالباً تلو الآخر تلقائياً.</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <input id="gw-input" placeholder="اكتب الدرجة هنا..." style="margin:0;" onkeydown="if(event.key==='Enter') handleGradeInput()" />
+        <button class="btn" onclick="handleGradeInput()">إرسال</button>
+      </div>
+    `;
+  }
+
+  else if (tab === 'news_ai') {
+    box.innerHTML = `
+      <h3>📢 صياغة ونشر أخبار الدوام بالذكاء الاصطناعي</h3>
+      <label>اكتب رؤوس أقلام الرسالة التي تريد إرسالها للطلاب:</label>
+      <textarea id="news-raw" rows="3" placeholder="مثال: باجر كوز هندسة برمجيات بالملزمة الثانية الساعة 10 صباحاً"></textarea>
+      <button class="btn" onclick="draftNewsWithAI()">صياغة الرسالة بالذكاء الاصطناعي</button>
+      <div id="news-draft-area" class="hidden" style="margin-top:15px;">
+        <label>المسودة المنسقة (هل انتهيت من الكتابة؟):</label>
+        <textarea id="news-final" rows="5"></textarea>
+        <button class="btn btn-success" onclick="confirmPublishNews()">✅ تم، أرسلها للطلاب</button>
+      </div>
+    `;
+  }
+
+  else if (tab === 'subjects_mgr') {
+    const res = await api('getSubjects');
+    allSubjects = res.subjects || [];
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3>📚 إدارة المواد الدراسية</h3>
+        <button class="btn" onclick="openAddSubjectModal()">+ إضافة مادة جديدة</button>
+      </div>
+      ${allSubjects.map(s => `
+        <div class="news-item" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>${s.icon || '📘'} <strong>${s.name}</strong> (${(s.lectures||[]).length} ملازم)</span>
+          <button class="btn btn-danger btn-sm" onclick="deleteSubjectBtn('${s.id}')">حذف</button>
+        </div>
+      `).join('') || '<p style="color:var(--muted);">لا توجد مواد بعد.</p>'}
+    `;
+  }
+}
+
+async function resolveTicketBtn(ticketId) {
+  const res = await api('resolveTicket', { ticketId });
+  if (res.success) {
+    toast('تم الحل وإرسال رد الذكاء الاصطناعي للطالب ✅');
+    loadStaffTab('tickets');
+  }
+}
+
+async function saveServer(id, name) {
+  const url = document.getElementById('srv-url-' + id).value.trim();
+  const port = document.getElementById('srv-port-' + id).value.trim();
+  const status = document.getElementById('srv-status-' + id).value;
+  const apiKey = document.getElementById('srv-key-' + id).value.trim();
+  const res = await api('updateServer', { id, name, url, port, status, apiKey });
+  toast(res.message || 'تم التحديث');
+}
+
+/* ==================== GRADE AI WIZARD ==================== */
+const GW_STEPS = [
+  { key: 'mid', label: 'درجة المد (Mid)' },
+  { key: 'quiz', label: 'درجة الكوز (Quiz)' },
+  { key: 'final', label: 'درجة الفاينل (Final)' },
+  { key: 'attendance', label: 'عدد الحضور' },
+  { key: 'absences', label: 'عدد الغيابات' }
+];
+
+function startGradeWizard() {
+  if (!gradeWizard.students.length) return toast('لا يوجد طلاب مسجلون بعد.');
+  gradeWizard.active = true;
+  gradeWizard.index = 0;
+  gradeWizard.step = 0;
+  gradeWizard.temp = {};
+  gradeWizard.subject = document.getElementById('gw-subject').value;
+  gradeWizard.semester = document.getElementById('gw-semester').value;
+  const st = gradeWizard.students[0];
+  document.getElementById('gw-chat').innerHTML = `<div class="msg msg-ai">بدأنا بمادة <b>${gradeWizard.subject}</b> (كورس ${gradeWizard.semester}).\nالطالب: <b>${st.fullName}</b> (${st.id})\nماذا أضع في <b>${GW_STEPS[0].label}</b>؟</div>`;
+}
+
+async function handleGradeInput() {
+  if (!gradeWizard.active) return;
+  const inp = document.getElementById('gw-input');
+  const val = inp.value.trim();
+  if (!val) return;
+  inp.value = '';
+
+  const chat = document.getElementById('gw-chat');
+  chat.innerHTML += `<div class="msg msg-user">${val}</div>`;
+
+  const currentField = GW_STEPS[gradeWizard.step];
+  gradeWizard.temp[currentField.key] = val;
+  gradeWizard.step++;
+
+  if (gradeWizard.step < GW_STEPS.length) {
+    chat.innerHTML += `<div class="msg msg-ai">✅ تم الإنجاز! الآن ماذا أضع في <b>${GW_STEPS[gradeWizard.step].label}</b>؟</div>`;
+  } else {
+    const st = gradeWizard.students[gradeWizard.index];
+    await api('upsertGrade', {
+      studentId: st.id, studentName: st.fullName,
+      subjectName: gradeWizard.subject, semester: gradeWizard.semester,
+      ...gradeWizard.temp
+    });
+    gradeWizard.index++;
+    gradeWizard.step = 0;
+    gradeWizard.temp = {};
+    if (gradeWizard.index < gradeWizard.students.length) {
+      const nextSt = gradeWizard.students[gradeWizard.index];
+      chat.innerHTML += `<div class="msg msg-ai">✅ تم حفظ درجات <b>${st.fullName}</b> بنجاح!\nننتقل للطالب التالي: <b>${nextSt.fullName}</b> (${nextSt.id})\nماذا أضع في <b>${GW_STEPS[0].label}</b>؟</div>`;
+    } else {
+      gradeWizard.active = false;
+      chat.innerHTML += `<div class="msg msg-ai">🎉 تم إنجاز وحفظ درجات جميع الطلاب في الموقع بنجاح!</div>`;
+    }
+  }
+  chat.scrollTop = chat.scrollHeight;
+}
+
+/* ==================== NEWS AI & SUBJECTS ==================== */
+async function draftNewsWithAI() {
+  const raw = document.getElementById('news-raw').value.trim();
+  if (!raw) return toast('اكتب محتوى الرسالة أولاً');
+  const res = await api('formatNewsAI', { rawText: raw });
+  if (res.success) {
+    document.getElementById('news-final').value = res.draft;
+    document.getElementById('news-draft-area').classList.remove('hidden');
+  }
+}
+
+async function confirmPublishNews() {
+  const content = document.getElementById('news-final').value.trim();
+  const res = await api('publishNews', { title: 'تبليغ رسمي جديد', content, author: currentUser.fullName });
+  if (res.success) {
+    toast(res.message);
+    document.getElementById('news-raw').value = '';
+    document.getElementById('news-draft-area').classList.add('hidden');
+  }
+}
+
+function openAddSubjectModal() {
+  openModal(`
+    <h3>+ إضافة مادة دراسية</h3>
+    <label>اسم المادة:</label>
+    <input id="sub-name" placeholder="مثال: هندسة البرمجيات" />
+    <label>أيقونة المادة (إيموجي):</label>
+    <input id="sub-icon" value="🔐" />
+    <label>عنوان أول ملزمة (اختياري):</label>
+    <input id="sub-lec-title" placeholder="الملزمة الأولى" />
+    <label>رابط الملزمة (PDF / Drive):</label>
+    <input id="sub-lec-url" placeholder="https://..." />
+    <button class="btn" style="width:100%;" onclick="saveNewSubject()">حفظ المادة</button>
+  `);
+}
+
+async function saveNewSubject() {
+  const name = document.getElementById('sub-name').value.trim();
+  const icon = document.getElementById('sub-icon').value.trim() || '📘';
+  const lecTitle = document.getElementById('sub-lec-title').value.trim();
+  const lecUrl = document.getElementById('sub-lec-url').value.trim();
+  if (!name) return toast('أدخل اسم المادة');
+  const lectures = (lecTitle && lecUrl) ? [{ title: lecTitle, url: lecUrl }] : [];
+  const res = await api('saveSubject', { name, icon, lectures, questions: [] });
+  if (res.success) {
+    closeModal();
+    toast('تمت إضافة المادة بنجاح');
+    loadStaffTab('subjects_mgr');
+  }
+}
+
+async function deleteSubjectBtn(id) {
+  await api('deleteSubject', { subjectId: id });
+  toast('تم حذف المادة');
+  loadStaffTab('subjects_mgr');
+}
+
+function logout() {
+  currentUser = null;
+  showView('view-landing');
+}
+</script>
 </body>
 </html>
